@@ -33,6 +33,14 @@ const (
 func (e RecordTypes) ToPointer() *RecordTypes {
 	return &e
 }
+
+// RecordTypesValues returns every known RecordTypes value in schema order.
+func RecordTypesValues() []RecordTypes {
+	return []RecordTypes{
+		RecordTypesA,
+		RecordTypesAaaa,
+	}
+}
 func (e *RecordTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

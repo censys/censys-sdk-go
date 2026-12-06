@@ -16,6 +16,17 @@ func (e HTTPRedirectChainLinkTransportProtocol) ToPointer() *HTTPRedirectChainLi
 	return &e
 }
 
+// HTTPRedirectChainLinkTransportProtocolValues returns every known HTTPRedirectChainLinkTransportProtocol value in schema order.
+func HTTPRedirectChainLinkTransportProtocolValues() []HTTPRedirectChainLinkTransportProtocol {
+	return []HTTPRedirectChainLinkTransportProtocol{
+		HTTPRedirectChainLinkTransportProtocolUnknown,
+		HTTPRedirectChainLinkTransportProtocolTCP,
+		HTTPRedirectChainLinkTransportProtocolUDP,
+		HTTPRedirectChainLinkTransportProtocolIcmp,
+		HTTPRedirectChainLinkTransportProtocolQuic,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HTTPRedirectChainLinkTransportProtocol) IsExact() bool {
 	if e != nil {

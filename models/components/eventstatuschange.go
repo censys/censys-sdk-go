@@ -20,6 +20,16 @@ func (e NewStatus) ToPointer() *NewStatus {
 	return &e
 }
 
+// NewStatusValues returns every known NewStatus value in schema order.
+func NewStatusValues() []NewStatus {
+	return []NewStatus{
+		NewStatusActive,
+		NewStatusPopulating,
+		NewStatusPaused,
+		NewStatusArchived,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NewStatus) IsExact() bool {
 	if e != nil {
@@ -42,6 +52,16 @@ const (
 
 func (e OldStatus) ToPointer() *OldStatus {
 	return &e
+}
+
+// OldStatusValues returns every known OldStatus value in schema order.
+func OldStatusValues() []OldStatus {
+	return []OldStatus{
+		OldStatusActive,
+		OldStatusPopulating,
+		OldStatusPaused,
+		OldStatusArchived,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -20,6 +20,21 @@ func (e RejectType) ToPointer() *RejectType {
 	return &e
 }
 
+// RejectTypeValues returns every known RejectType value in schema order.
+func RejectTypeValues() []RejectType {
+	return []RejectType{
+		RejectTypeUnknown,
+		RejectTypeWrongVersion,
+		RejectTypeInvalidUsername,
+		RejectTypeWrongUserPw,
+		RejectTypeWrongServerPw,
+		RejectTypeUsernameInUse,
+		RejectTypeServerFull,
+		RejectTypeNoCertificate,
+		RejectTypeAuthenticatorFail,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RejectType) IsExact() bool {
 	if e != nil {

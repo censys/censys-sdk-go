@@ -23,6 +23,18 @@ func (e DNSResolutionRecordRecordType) ToPointer() *DNSResolutionRecordRecordTyp
 	return &e
 }
 
+// DNSResolutionRecordRecordTypeValues returns every known DNSResolutionRecordRecordType value in schema order.
+func DNSResolutionRecordRecordTypeValues() []DNSResolutionRecordRecordType {
+	return []DNSResolutionRecordRecordType{
+		DNSResolutionRecordRecordTypeA,
+		DNSResolutionRecordRecordTypeAaaa,
+		DNSResolutionRecordRecordTypeMx,
+		DNSResolutionRecordRecordTypeNs,
+		DNSResolutionRecordRecordTypeSoa,
+		DNSResolutionRecordRecordTypeTxt,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DNSResolutionRecordRecordType) IsExact() bool {
 	if e != nil {

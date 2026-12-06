@@ -18,6 +18,19 @@ func (e TrackedScanTaskStatus) ToPointer() *TrackedScanTaskStatus {
 	return &e
 }
 
+// TrackedScanTaskStatusValues returns every known TrackedScanTaskStatus value in schema order.
+func TrackedScanTaskStatusValues() []TrackedScanTaskStatus {
+	return []TrackedScanTaskStatus{
+		TrackedScanTaskStatusUnknown,
+		TrackedScanTaskStatusScanning,
+		TrackedScanTaskStatusScanned,
+		TrackedScanTaskStatusRejected,
+		TrackedScanTaskStatusTimedOut,
+		TrackedScanTaskStatusCompleted,
+		TrackedScanTaskStatusIgnored,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TrackedScanTaskStatus) IsExact() bool {
 	if e != nil {

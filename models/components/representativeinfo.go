@@ -15,6 +15,16 @@ func (e RepresentativeInfoReason) ToPointer() *RepresentativeInfoReason {
 	return &e
 }
 
+// RepresentativeInfoReasonValues returns every known RepresentativeInfoReason value in schema order.
+func RepresentativeInfoReasonValues() []RepresentativeInfoReason {
+	return []RepresentativeInfoReason{
+		RepresentativeInfoReasonUnknown,
+		RepresentativeInfoReasonProtocolPortCount,
+		RepresentativeInfoReasonIncapsula,
+		RepresentativeInfoReasonZscaler,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RepresentativeInfoReason) IsExact() bool {
 	if e != nil {

@@ -21,6 +21,16 @@ func (e State) ToPointer() *State {
 	return &e
 }
 
+// StateValues returns every known State value in schema order.
+func StateValues() []State {
+	return []State{
+		StateStarted,
+		StateCompleted,
+		StateFailed,
+		StateUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *State) IsExact() bool {
 	if e != nil {

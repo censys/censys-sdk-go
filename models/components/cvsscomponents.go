@@ -15,6 +15,15 @@ func (e AttackComplexity) ToPointer() *AttackComplexity {
 	return &e
 }
 
+// AttackComplexityValues returns every known AttackComplexity value in schema order.
+func AttackComplexityValues() []AttackComplexity {
+	return []AttackComplexity{
+		AttackComplexityUnknown,
+		AttackComplexityLow,
+		AttackComplexityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AttackComplexity) IsExact() bool {
 	if e != nil {
@@ -39,6 +48,17 @@ const (
 
 func (e AttackVector) ToPointer() *AttackVector {
 	return &e
+}
+
+// AttackVectorValues returns every known AttackVector value in schema order.
+func AttackVectorValues() []AttackVector {
+	return []AttackVector{
+		AttackVectorUnknown,
+		AttackVectorNetwork,
+		AttackVectorAdjacent,
+		AttackVectorLocal,
+		AttackVectorPhysical,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -66,6 +86,16 @@ func (e Availability) ToPointer() *Availability {
 	return &e
 }
 
+// AvailabilityValues returns every known Availability value in schema order.
+func AvailabilityValues() []Availability {
+	return []Availability{
+		AvailabilityUnknown,
+		AvailabilityNone,
+		AvailabilityLow,
+		AvailabilityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Availability) IsExact() bool {
 	if e != nil {
@@ -89,6 +119,16 @@ const (
 
 func (e Confidentiality) ToPointer() *Confidentiality {
 	return &e
+}
+
+// ConfidentialityValues returns every known Confidentiality value in schema order.
+func ConfidentialityValues() []Confidentiality {
+	return []Confidentiality{
+		ConfidentialityUnknown,
+		ConfidentialityNone,
+		ConfidentialityLow,
+		ConfidentialityHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -116,6 +156,16 @@ func (e Integrity) ToPointer() *Integrity {
 	return &e
 }
 
+// IntegrityValues returns every known Integrity value in schema order.
+func IntegrityValues() []Integrity {
+	return []Integrity{
+		IntegrityUnknown,
+		IntegrityNone,
+		IntegrityLow,
+		IntegrityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Integrity) IsExact() bool {
 	if e != nil {
@@ -139,6 +189,16 @@ const (
 
 func (e PrivilegesRequired) ToPointer() *PrivilegesRequired {
 	return &e
+}
+
+// PrivilegesRequiredValues returns every known PrivilegesRequired value in schema order.
+func PrivilegesRequiredValues() []PrivilegesRequired {
+	return []PrivilegesRequired{
+		PrivilegesRequiredUnknown,
+		PrivilegesRequiredNone,
+		PrivilegesRequiredLow,
+		PrivilegesRequiredHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -165,6 +225,15 @@ func (e Scope) ToPointer() *Scope {
 	return &e
 }
 
+// ScopeValues returns every known Scope value in schema order.
+func ScopeValues() []Scope {
+	return []Scope{
+		ScopeUnknown,
+		ScopeUnchanged,
+		ScopeChanged,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Scope) IsExact() bool {
 	if e != nil {
@@ -187,6 +256,15 @@ const (
 
 func (e UserInteraction) ToPointer() *UserInteraction {
 	return &e
+}
+
+// UserInteractionValues returns every known UserInteraction value in schema order.
+func UserInteractionValues() []UserInteraction {
+	return []UserInteraction{
+		UserInteractionUnknown,
+		UserInteractionNone,
+		UserInteractionRequired,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

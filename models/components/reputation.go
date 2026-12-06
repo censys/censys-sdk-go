@@ -17,6 +17,18 @@ func (e ScoreLevel) ToPointer() *ScoreLevel {
 	return &e
 }
 
+// ScoreLevelValues returns every known ScoreLevel value in schema order.
+func ScoreLevelValues() []ScoreLevel {
+	return []ScoreLevel{
+		ScoreLevelUnknown,
+		ScoreLevelBenign,
+		ScoreLevelLowRisk,
+		ScoreLevelMediumRisk,
+		ScoreLevelHighRisk,
+		ScoreLevelMalicious,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ScoreLevel) IsExact() bool {
 	if e != nil {
