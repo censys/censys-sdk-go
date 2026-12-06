@@ -14,6 +14,15 @@ func (e VulnRiskSource) ToPointer() *VulnRiskSource {
 	return &e
 }
 
+// VulnRiskSourceValues returns every known VulnRiskSource value in schema order.
+func VulnRiskSourceValues() []VulnRiskSource {
+	return []VulnRiskSource{
+		VulnRiskSourceUnknown,
+		VulnRiskSourceCensys,
+		VulnRiskSourceCve,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VulnRiskSource) IsExact() bool {
 	if e != nil {
@@ -37,6 +46,17 @@ const (
 
 func (e VulnSeverity) ToPointer() *VulnSeverity {
 	return &e
+}
+
+// VulnSeverityValues returns every known VulnSeverity value in schema order.
+func VulnSeverityValues() []VulnSeverity {
+	return []VulnSeverity{
+		VulnSeverityUnknown,
+		VulnSeverityLow,
+		VulnSeverityMedium,
+		VulnSeverityHigh,
+		VulnSeverityCritical,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -63,6 +83,18 @@ const (
 
 func (e VulnSource) ToPointer() *VulnSource {
 	return &e
+}
+
+// VulnSourceValues returns every known VulnSource value in schema order.
+func VulnSourceValues() []VulnSource {
+	return []VulnSource{
+		VulnSourceUnknown,
+		VulnSourceCensys,
+		VulnSourceRecog,
+		VulnSourceWappalyzer,
+		VulnSourceThirdParty,
+		VulnSourceHTMLMetaExtractor,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

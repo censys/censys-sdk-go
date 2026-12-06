@@ -19,6 +19,14 @@ const (
 func (e CrudCreateInputBodyPrivacy) ToPointer() *CrudCreateInputBodyPrivacy {
 	return &e
 }
+
+// CrudCreateInputBodyPrivacyValues returns every known CrudCreateInputBodyPrivacy value in schema order.
+func CrudCreateInputBodyPrivacyValues() []CrudCreateInputBodyPrivacy {
+	return []CrudCreateInputBodyPrivacy{
+		CrudCreateInputBodyPrivacyPrivate,
+		CrudCreateInputBodyPrivacyShared,
+	}
+}
 func (e *CrudCreateInputBodyPrivacy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

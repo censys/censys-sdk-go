@@ -18,6 +18,14 @@ const (
 func (e CreateTagInputBodyPrivacy) ToPointer() *CreateTagInputBodyPrivacy {
 	return &e
 }
+
+// CreateTagInputBodyPrivacyValues returns every known CreateTagInputBodyPrivacy value in schema order.
+func CreateTagInputBodyPrivacyValues() []CreateTagInputBodyPrivacy {
+	return []CreateTagInputBodyPrivacy{
+		CreateTagInputBodyPrivacyPrivate,
+		CreateTagInputBodyPrivacyShared,
+	}
+}
 func (e *CreateTagInputBodyPrivacy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

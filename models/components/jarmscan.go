@@ -16,6 +16,17 @@ func (e JarmScanTransportProtocol) ToPointer() *JarmScanTransportProtocol {
 	return &e
 }
 
+// JarmScanTransportProtocolValues returns every known JarmScanTransportProtocol value in schema order.
+func JarmScanTransportProtocolValues() []JarmScanTransportProtocol {
+	return []JarmScanTransportProtocol{
+		JarmScanTransportProtocolUnknown,
+		JarmScanTransportProtocolTCP,
+		JarmScanTransportProtocolUDP,
+		JarmScanTransportProtocolIcmp,
+		JarmScanTransportProtocolQuic,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *JarmScanTransportProtocol) IsExact() bool {
 	if e != nil {

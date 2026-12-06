@@ -35,6 +35,15 @@ const (
 func (e TransportProtocol) ToPointer() *TransportProtocol {
 	return &e
 }
+
+// TransportProtocolValues returns every known TransportProtocol value in schema order.
+func TransportProtocolValues() []TransportProtocol {
+	return []TransportProtocol{
+		TransportProtocolTCP,
+		TransportProtocolUDP,
+		TransportProtocolQuic,
+	}
+}
 func (e *TransportProtocol) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -66,6 +75,18 @@ const (
 
 func (e QueryParamOrderBy) ToPointer() *QueryParamOrderBy {
 	return &e
+}
+
+// QueryParamOrderByValues returns every known QueryParamOrderBy value in schema order.
+func QueryParamOrderByValues() []QueryParamOrderBy {
+	return []QueryParamOrderBy{
+		QueryParamOrderByPortAsc,
+		QueryParamOrderByPortDesc,
+		QueryParamOrderByProtocolAsc,
+		QueryParamOrderByProtocolDesc,
+		QueryParamOrderByTransportProtocolAsc,
+		QueryParamOrderByTransportProtocolDesc,
+	}
 }
 func (e *QueryParamOrderBy) UnmarshalJSON(data []byte) error {
 	var v string

@@ -19,6 +19,14 @@ func (e TagPrivacy) ToPointer() *TagPrivacy {
 	return &e
 }
 
+// TagPrivacyValues returns every known TagPrivacy value in schema order.
+func TagPrivacyValues() []TagPrivacy {
+	return []TagPrivacy{
+		TagPrivacyPrivate,
+		TagPrivacyShared,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TagPrivacy) IsExact() bool {
 	if e != nil {

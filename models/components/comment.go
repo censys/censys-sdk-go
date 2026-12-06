@@ -21,6 +21,16 @@ func (e AssetType) ToPointer() *AssetType {
 	return &e
 }
 
+// AssetTypeValues returns every known AssetType value in schema order.
+func AssetTypeValues() []AssetType {
+	return []AssetType{
+		AssetTypeHost,
+		AssetTypeCertificate,
+		AssetTypeWebProperty,
+		AssetTypeUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AssetType) IsExact() bool {
 	if e != nil {

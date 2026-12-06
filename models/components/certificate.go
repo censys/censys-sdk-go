@@ -15,6 +15,16 @@ func (e ParseStatus) ToPointer() *ParseStatus {
 	return &e
 }
 
+// ParseStatusValues returns every known ParseStatus value in schema order.
+func ParseStatusValues() []ParseStatus {
+	return []ParseStatus{
+		ParseStatusUnknown,
+		ParseStatusSuccess,
+		ParseStatusFail,
+		ParseStatusCorrupted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ParseStatus) IsExact() bool {
 	if e != nil {
@@ -38,6 +48,16 @@ const (
 
 func (e ValidationLevel) ToPointer() *ValidationLevel {
 	return &e
+}
+
+// ValidationLevelValues returns every known ValidationLevel value in schema order.
+func ValidationLevelValues() []ValidationLevel {
+	return []ValidationLevel{
+		ValidationLevelUnknown,
+		ValidationLevelDv,
+		ValidationLevelOv,
+		ValidationLevelEv,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

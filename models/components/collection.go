@@ -19,6 +19,14 @@ func (e CollectionPrivacy) ToPointer() *CollectionPrivacy {
 	return &e
 }
 
+// CollectionPrivacyValues returns every known CollectionPrivacy value in schema order.
+func CollectionPrivacyValues() []CollectionPrivacy {
+	return []CollectionPrivacy{
+		CollectionPrivacyPrivate,
+		CollectionPrivacyShared,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CollectionPrivacy) IsExact() bool {
 	if e != nil {
@@ -42,6 +50,17 @@ const (
 
 func (e CollectionStatus) ToPointer() *CollectionStatus {
 	return &e
+}
+
+// CollectionStatusValues returns every known CollectionStatus value in schema order.
+func CollectionStatusValues() []CollectionStatus {
+	return []CollectionStatus{
+		CollectionStatusUnspecified,
+		CollectionStatusPopulating,
+		CollectionStatusActive,
+		CollectionStatusPaused,
+		CollectionStatusArchived,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -69,6 +88,19 @@ const (
 
 func (e StatusReason) ToPointer() *StatusReason {
 	return &e
+}
+
+// StatusReasonValues returns every known StatusReason value in schema order.
+func StatusReasonValues() []StatusReason {
+	return []StatusReason{
+		StatusReasonUnspecified,
+		StatusReasonNotEnoughCredits,
+		StatusReasonNotEntitled,
+		StatusReasonTooManyAssets,
+		StatusReasonManual,
+		StatusReasonQueryChanged,
+		StatusReasonInitial,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

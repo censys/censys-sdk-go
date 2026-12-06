@@ -15,6 +15,16 @@ func (e SearchConvertQueryResponseTargets) ToPointer() *SearchConvertQueryRespon
 	return &e
 }
 
+// SearchConvertQueryResponseTargetsValues returns every known SearchConvertQueryResponseTargets value in schema order.
+func SearchConvertQueryResponseTargetsValues() []SearchConvertQueryResponseTargets {
+	return []SearchConvertQueryResponseTargets{
+		SearchConvertQueryResponseTargetsHost,
+		SearchConvertQueryResponseTargetsWeb,
+		SearchConvertQueryResponseTargetsCert,
+		SearchConvertQueryResponseTargetsUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SearchConvertQueryResponseTargets) IsExact() bool {
 	if e != nil {

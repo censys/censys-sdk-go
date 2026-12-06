@@ -16,6 +16,17 @@ func (e ServiceIDTransportProtocol) ToPointer() *ServiceIDTransportProtocol {
 	return &e
 }
 
+// ServiceIDTransportProtocolValues returns every known ServiceIDTransportProtocol value in schema order.
+func ServiceIDTransportProtocolValues() []ServiceIDTransportProtocol {
+	return []ServiceIDTransportProtocol{
+		ServiceIDTransportProtocolUnknown,
+		ServiceIDTransportProtocolTCP,
+		ServiceIDTransportProtocolUDP,
+		ServiceIDTransportProtocolIcmp,
+		ServiceIDTransportProtocolQuic,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ServiceIDTransportProtocol) IsExact() bool {
 	if e != nil {

@@ -4,6 +4,7 @@ package sdkerrors
 
 import (
 	"encoding/json"
+	"fmt"
 	"github.com/censys/censys-sdk-go/models/components"
 )
 
@@ -16,7 +17,10 @@ var _ error = &AuthenticationError{}
 func (e *AuthenticationError) Error() string {
 	if e != nil {
 		if v0 := e.Error_; v0 != nil {
-			if v0.Message != nil {
+			if v0.Message != nil && *v0.Message != "" {
+				if v0.Code != nil {
+					return fmt.Sprintf("%v: %s", *v0.Code, *v0.Message)
+				}
 				return *v0.Message
 			}
 		}

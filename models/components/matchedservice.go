@@ -16,6 +16,17 @@ func (e TransportProtocol) ToPointer() *TransportProtocol {
 	return &e
 }
 
+// TransportProtocolValues returns every known TransportProtocol value in schema order.
+func TransportProtocolValues() []TransportProtocol {
+	return []TransportProtocol{
+		TransportProtocolUnknown,
+		TransportProtocolTCP,
+		TransportProtocolUDP,
+		TransportProtocolIcmp,
+		TransportProtocolQuic,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TransportProtocol) IsExact() bool {
 	if e != nil {

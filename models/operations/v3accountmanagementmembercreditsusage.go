@@ -21,6 +21,14 @@ const (
 func (e QueryParamGranularity) ToPointer() *QueryParamGranularity {
 	return &e
 }
+
+// QueryParamGranularityValues returns every known QueryParamGranularity value in schema order.
+func QueryParamGranularityValues() []QueryParamGranularity {
+	return []QueryParamGranularity{
+		QueryParamGranularityDaily,
+		QueryParamGranularityMonthly,
+	}
+}
 func (e *QueryParamGranularity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

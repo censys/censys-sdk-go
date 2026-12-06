@@ -34,6 +34,14 @@ const (
 func (e V3TagsListOperationsQueryParamOrderBy) ToPointer() *V3TagsListOperationsQueryParamOrderBy {
 	return &e
 }
+
+// V3TagsListOperationsQueryParamOrderByValues returns every known V3TagsListOperationsQueryParamOrderBy value in schema order.
+func V3TagsListOperationsQueryParamOrderByValues() []V3TagsListOperationsQueryParamOrderBy {
+	return []V3TagsListOperationsQueryParamOrderBy{
+		V3TagsListOperationsQueryParamOrderByCreateTimeAsc,
+		V3TagsListOperationsQueryParamOrderByCreateTimeDesc,
+	}
+}
 func (e *V3TagsListOperationsQueryParamOrderBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -60,6 +68,14 @@ const (
 
 func (e Type) ToPointer() *Type {
 	return &e
+}
+
+// TypeValues returns every known Type value in schema order.
+func TypeValues() []Type {
+	return []Type{
+		TypeBulkCreate,
+		TypeBulkDelete,
+	}
 }
 func (e *Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -91,6 +107,18 @@ const (
 
 func (e Status) ToPointer() *Status {
 	return &e
+}
+
+// StatusValues returns every known Status value in schema order.
+func StatusValues() []Status {
+	return []Status{
+		StatusPending,
+		StatusRunning,
+		StatusSucceeded,
+		StatusLimitReached,
+		StatusFailed,
+		StatusCancelled,
+	}
 }
 func (e *Status) UnmarshalJSON(data []byte) error {
 	var v string

@@ -34,6 +34,16 @@ const (
 func (e CollectionStatuses) ToPointer() *CollectionStatuses {
 	return &e
 }
+
+// CollectionStatusesValues returns every known CollectionStatuses value in schema order.
+func CollectionStatusesValues() []CollectionStatuses {
+	return []CollectionStatuses{
+		CollectionStatusesPopulating,
+		CollectionStatusesActive,
+		CollectionStatusesPaused,
+		CollectionStatusesArchived,
+	}
+}
 func (e *CollectionStatuses) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
