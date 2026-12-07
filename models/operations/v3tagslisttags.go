@@ -38,6 +38,18 @@ const (
 func (e V3TagsListTagsQueryParamOrderBy) ToPointer() *V3TagsListTagsQueryParamOrderBy {
 	return &e
 }
+
+// V3TagsListTagsQueryParamOrderByValues returns every known V3TagsListTagsQueryParamOrderBy value in schema order.
+func V3TagsListTagsQueryParamOrderByValues() []V3TagsListTagsQueryParamOrderBy {
+	return []V3TagsListTagsQueryParamOrderBy{
+		V3TagsListTagsQueryParamOrderByNameAsc,
+		V3TagsListTagsQueryParamOrderByNameDesc,
+		V3TagsListTagsQueryParamOrderByCreatedAtAsc,
+		V3TagsListTagsQueryParamOrderByCreatedAtDesc,
+		V3TagsListTagsQueryParamOrderByUpdatedAtAsc,
+		V3TagsListTagsQueryParamOrderByUpdatedAtDesc,
+	}
+}
 func (e *V3TagsListTagsQueryParamOrderBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -72,6 +84,14 @@ const (
 
 func (e Privacy) ToPointer() *Privacy {
 	return &e
+}
+
+// PrivacyValues returns every known Privacy value in schema order.
+func PrivacyValues() []Privacy {
+	return []Privacy{
+		PrivacyPrivate,
+		PrivacyShared,
+	}
 }
 func (e *Privacy) UnmarshalJSON(data []byte) error {
 	var v string

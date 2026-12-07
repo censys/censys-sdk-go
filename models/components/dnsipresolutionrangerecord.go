@@ -19,6 +19,14 @@ func (e DNSIPResolutionRangeRecordRecordType) ToPointer() *DNSIPResolutionRangeR
 	return &e
 }
 
+// DNSIPResolutionRangeRecordRecordTypeValues returns every known DNSIPResolutionRangeRecordRecordType value in schema order.
+func DNSIPResolutionRangeRecordRecordTypeValues() []DNSIPResolutionRangeRecordRecordType {
+	return []DNSIPResolutionRangeRecordRecordType{
+		DNSIPResolutionRangeRecordRecordTypeA,
+		DNSIPResolutionRangeRecordRecordTypeAaaa,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DNSIPResolutionRangeRecordRecordType) IsExact() bool {
 	if e != nil {

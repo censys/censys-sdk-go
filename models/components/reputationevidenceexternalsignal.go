@@ -16,6 +16,17 @@ func (e Tlp) ToPointer() *Tlp {
 	return &e
 }
 
+// TlpValues returns every known Tlp value in schema order.
+func TlpValues() []Tlp {
+	return []Tlp{
+		TlpUnknown,
+		TlpGreen,
+		TlpAmber,
+		TlpRed,
+		TlpWhite,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Tlp) IsExact() bool {
 	if e != nil {

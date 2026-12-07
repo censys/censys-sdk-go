@@ -18,6 +18,14 @@ const (
 func (e UpdateTagInputBodyPrivacy) ToPointer() *UpdateTagInputBodyPrivacy {
 	return &e
 }
+
+// UpdateTagInputBodyPrivacyValues returns every known UpdateTagInputBodyPrivacy value in schema order.
+func UpdateTagInputBodyPrivacyValues() []UpdateTagInputBodyPrivacy {
+	return []UpdateTagInputBodyPrivacy{
+		UpdateTagInputBodyPrivacyPrivate,
+		UpdateTagInputBodyPrivacyShared,
+	}
+}
 func (e *UpdateTagInputBodyPrivacy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,16 @@ func (e DNSResourceRecordType) ToPointer() *DNSResourceRecordType {
 	return &e
 }
 
+// DNSResourceRecordTypeValues returns every known DNSResourceRecordType value in schema order.
+func DNSResourceRecordTypeValues() []DNSResourceRecordType {
+	return []DNSResourceRecordType{
+		DNSResourceRecordTypeUnknown,
+		DNSResourceRecordTypeA,
+		DNSResourceRecordTypeTxt,
+		DNSResourceRecordTypeNs,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DNSResourceRecordType) IsExact() bool {
 	if e != nil {

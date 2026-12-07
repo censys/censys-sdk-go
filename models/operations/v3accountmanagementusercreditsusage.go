@@ -21,6 +21,14 @@ const (
 func (e V3AccountmanagementUserCreditsUsageQueryParamGranularity) ToPointer() *V3AccountmanagementUserCreditsUsageQueryParamGranularity {
 	return &e
 }
+
+// V3AccountmanagementUserCreditsUsageQueryParamGranularityValues returns every known V3AccountmanagementUserCreditsUsageQueryParamGranularity value in schema order.
+func V3AccountmanagementUserCreditsUsageQueryParamGranularityValues() []V3AccountmanagementUserCreditsUsageQueryParamGranularity {
+	return []V3AccountmanagementUserCreditsUsageQueryParamGranularity{
+		V3AccountmanagementUserCreditsUsageQueryParamGranularityDaily,
+		V3AccountmanagementUserCreditsUsageQueryParamGranularityMonthly,
+	}
+}
 func (e *V3AccountmanagementUserCreditsUsageQueryParamGranularity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

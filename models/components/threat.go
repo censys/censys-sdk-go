@@ -17,6 +17,18 @@ func (e ThreatSource) ToPointer() *ThreatSource {
 	return &e
 }
 
+// ThreatSourceValues returns every known ThreatSource value in schema order.
+func ThreatSourceValues() []ThreatSource {
+	return []ThreatSource{
+		ThreatSourceUnknown,
+		ThreatSourceCensys,
+		ThreatSourceRecog,
+		ThreatSourceWappalyzer,
+		ThreatSourceThirdParty,
+		ThreatSourceHTMLMetaExtractor,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ThreatSource) IsExact() bool {
 	if e != nil {

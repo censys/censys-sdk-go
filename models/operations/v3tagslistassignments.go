@@ -35,6 +35,14 @@ const (
 func (e V3TagsListAssignmentsQueryParamOrderBy) ToPointer() *V3TagsListAssignmentsQueryParamOrderBy {
 	return &e
 }
+
+// V3TagsListAssignmentsQueryParamOrderByValues returns every known V3TagsListAssignmentsQueryParamOrderBy value in schema order.
+func V3TagsListAssignmentsQueryParamOrderByValues() []V3TagsListAssignmentsQueryParamOrderBy {
+	return []V3TagsListAssignmentsQueryParamOrderBy{
+		V3TagsListAssignmentsQueryParamOrderByCreateTimeAsc,
+		V3TagsListAssignmentsQueryParamOrderByCreateTimeDesc,
+	}
+}
 func (e *V3TagsListAssignmentsQueryParamOrderBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -62,6 +70,15 @@ const (
 
 func (e AssetType) ToPointer() *AssetType {
 	return &e
+}
+
+// AssetTypeValues returns every known AssetType value in schema order.
+func AssetTypeValues() []AssetType {
+	return []AssetType{
+		AssetTypeHost,
+		AssetTypeWebProperty,
+		AssetTypeCertificate,
+	}
 }
 func (e *AssetType) UnmarshalJSON(data []byte) error {
 	var v string

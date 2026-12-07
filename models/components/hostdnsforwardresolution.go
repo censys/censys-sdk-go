@@ -14,6 +14,15 @@ func (e RecordType) ToPointer() *RecordType {
 	return &e
 }
 
+// RecordTypeValues returns every known RecordType value in schema order.
+func RecordTypeValues() []RecordType {
+	return []RecordType{
+		RecordTypeUnknown,
+		RecordTypeA,
+		RecordTypeAaaa,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RecordType) IsExact() bool {
 	if e != nil {

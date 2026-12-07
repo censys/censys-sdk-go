@@ -34,6 +34,14 @@ const (
 func (e ChangeTypes) ToPointer() *ChangeTypes {
 	return &e
 }
+
+// ChangeTypesValues returns every known ChangeTypes value in schema order.
+func ChangeTypesValues() []ChangeTypes {
+	return []ChangeTypes{
+		ChangeTypesAsset,
+		ChangeTypesStatus,
+	}
+}
 func (e *ChangeTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -59,6 +67,14 @@ const (
 
 func (e AssetChangeTypes) ToPointer() *AssetChangeTypes {
 	return &e
+}
+
+// AssetChangeTypesValues returns every known AssetChangeTypes value in schema order.
+func AssetChangeTypesValues() []AssetChangeTypes {
+	return []AssetChangeTypes{
+		AssetChangeTypesAdded,
+		AssetChangeTypesRemoved,
+	}
 }
 func (e *AssetChangeTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -87,6 +103,16 @@ const (
 
 func (e StatusChangeTypes) ToPointer() *StatusChangeTypes {
 	return &e
+}
+
+// StatusChangeTypesValues returns every known StatusChangeTypes value in schema order.
+func StatusChangeTypesValues() []StatusChangeTypes {
+	return []StatusChangeTypes{
+		StatusChangeTypesActive,
+		StatusChangeTypesArchived,
+		StatusChangeTypesPaused,
+		StatusChangeTypesPopulating,
+	}
 }
 func (e *StatusChangeTypes) UnmarshalJSON(data []byte) error {
 	var v string

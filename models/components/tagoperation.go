@@ -23,6 +23,18 @@ func (e TagOperationStatus) ToPointer() *TagOperationStatus {
 	return &e
 }
 
+// TagOperationStatusValues returns every known TagOperationStatus value in schema order.
+func TagOperationStatusValues() []TagOperationStatus {
+	return []TagOperationStatus{
+		TagOperationStatusPending,
+		TagOperationStatusRunning,
+		TagOperationStatusSucceeded,
+		TagOperationStatusLimitReached,
+		TagOperationStatusFailed,
+		TagOperationStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TagOperationStatus) IsExact() bool {
 	if e != nil {
@@ -44,6 +56,14 @@ const (
 
 func (e TagOperationType) ToPointer() *TagOperationType {
 	return &e
+}
+
+// TagOperationTypeValues returns every known TagOperationType value in schema order.
+func TagOperationTypeValues() []TagOperationType {
+	return []TagOperationType{
+		TagOperationTypeBulkCreate,
+		TagOperationTypeBulkDelete,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

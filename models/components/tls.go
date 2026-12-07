@@ -22,6 +22,22 @@ func (e VersionSelected) ToPointer() *VersionSelected {
 	return &e
 }
 
+// VersionSelectedValues returns every known VersionSelected value in schema order.
+func VersionSelectedValues() []VersionSelected {
+	return []VersionSelected{
+		VersionSelectedUnknown,
+		VersionSelectedSsLv2,
+		VersionSelectedSsLv3,
+		VersionSelectedTlsv10,
+		VersionSelectedTlsv11,
+		VersionSelectedTlsv12,
+		VersionSelectedTlsv13,
+		VersionSelectedDtlsv10,
+		VersionSelectedDtlsv12,
+		VersionSelectedDtlsv13,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VersionSelected) IsExact() bool {
 	if e != nil {
@@ -36,8 +52,12 @@ func (e *VersionSelected) IsExact() bool {
 type TLS struct {
 	// Cipher suite chosen for the exchange.
 	CipherSelected *string `json:"cipher_selected,omitempty"`
+	// Classical elliptic curve key exchange groups the server accepted at its highest TLS version, e.g. secp384r1. A lower bound: curves are probed in sets and only the curve the server chose is recorded.
+	EccGroups []string `json:"ecc_groups,omitempty"`
 	// The SHA-256 digest of the entire raw certificate. Its unique identifier, which Censys uses to index certificates records.
 	FingerprintSha256 *string `json:"fingerprint_sha256,omitempty"`
+	// Key exchange probes run against the server, or credited from the scan's own handshake: the groups offered on one connection, in order ("rsa" for the RSA key exchange probe), the group the server chose, and the result.
+	GroupProbes []TLSGroupProbe `json:"group_probes,omitempty"`
 	// The JA3S fingerprint for this service.
 	Ja3s *string `json:"ja3s,omitempty"`
 	Ja4s *string `json:"ja4s,omitempty"`
@@ -59,11 +79,25 @@ func (t *TLS) GetCipherSelected() *string {
 	return t.CipherSelected
 }
 
+func (t *TLS) GetEccGroups() []string {
+	if t == nil {
+		return nil
+	}
+	return t.EccGroups
+}
+
 func (t *TLS) GetFingerprintSha256() *string {
 	if t == nil {
 		return nil
 	}
 	return t.FingerprintSha256
+}
+
+func (t *TLS) GetGroupProbes() []TLSGroupProbe {
+	if t == nil {
+		return nil
+	}
+	return t.GroupProbes
 }
 
 func (t *TLS) GetJa3s() *string {

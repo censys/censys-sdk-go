@@ -33,6 +33,14 @@ const (
 func (e QueryParamRecordTypes) ToPointer() *QueryParamRecordTypes {
 	return &e
 }
+
+// QueryParamRecordTypesValues returns every known QueryParamRecordTypes value in schema order.
+func QueryParamRecordTypesValues() []QueryParamRecordTypes {
+	return []QueryParamRecordTypes{
+		QueryParamRecordTypesA,
+		QueryParamRecordTypesAaaa,
+	}
+}
 func (e *QueryParamRecordTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

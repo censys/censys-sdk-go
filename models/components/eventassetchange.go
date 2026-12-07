@@ -18,6 +18,14 @@ func (e ChangeType) ToPointer() *ChangeType {
 	return &e
 }
 
+// ChangeTypeValues returns every known ChangeType value in schema order.
+func ChangeTypeValues() []ChangeType {
+	return []ChangeType{
+		ChangeTypeAdded,
+		ChangeTypeRemoved,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ChangeType) IsExact() bool {
 	if e != nil {
