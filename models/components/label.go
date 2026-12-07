@@ -17,6 +17,18 @@ func (e LabelSource) ToPointer() *LabelSource {
 	return &e
 }
 
+// LabelSourceValues returns every known LabelSource value in schema order.
+func LabelSourceValues() []LabelSource {
+	return []LabelSource{
+		LabelSourceUnknown,
+		LabelSourceCensys,
+		LabelSourceRecog,
+		LabelSourceWappalyzer,
+		LabelSourceThirdParty,
+		LabelSourceHTMLMetaExtractor,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LabelSource) IsExact() bool {
 	if e != nil {

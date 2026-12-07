@@ -21,6 +21,22 @@ func (e Version) ToPointer() *Version {
 	return &e
 }
 
+// VersionValues returns every known Version value in schema order.
+func VersionValues() []Version {
+	return []Version{
+		VersionUnknown,
+		VersionSsLv2,
+		VersionSsLv3,
+		VersionTlsv10,
+		VersionTlsv11,
+		VersionTlsv12,
+		VersionTlsv13,
+		VersionDtlsv10,
+		VersionDtlsv12,
+		VersionDtlsv13,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Version) IsExact() bool {
 	if e != nil {

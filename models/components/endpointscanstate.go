@@ -16,6 +16,17 @@ func (e EndpointScanStateTransportProtocol) ToPointer() *EndpointScanStateTransp
 	return &e
 }
 
+// EndpointScanStateTransportProtocolValues returns every known EndpointScanStateTransportProtocol value in schema order.
+func EndpointScanStateTransportProtocolValues() []EndpointScanStateTransportProtocol {
+	return []EndpointScanStateTransportProtocol{
+		EndpointScanStateTransportProtocolUnknown,
+		EndpointScanStateTransportProtocolTCP,
+		EndpointScanStateTransportProtocolUDP,
+		EndpointScanStateTransportProtocolIcmp,
+		EndpointScanStateTransportProtocolQuic,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EndpointScanStateTransportProtocol) IsExact() bool {
 	if e != nil {

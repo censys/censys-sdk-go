@@ -15,6 +15,16 @@ func (e Targets) ToPointer() *Targets {
 	return &e
 }
 
+// TargetsValues returns every known Targets value in schema order.
+func TargetsValues() []Targets {
+	return []Targets{
+		TargetsHost,
+		TargetsWeb,
+		TargetsCert,
+		TargetsUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Targets) IsExact() bool {
 	if e != nil {

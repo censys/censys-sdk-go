@@ -21,6 +21,16 @@ func (e CreatedInvestigationJobState) ToPointer() *CreatedInvestigationJobState 
 	return &e
 }
 
+// CreatedInvestigationJobStateValues returns every known CreatedInvestigationJobState value in schema order.
+func CreatedInvestigationJobStateValues() []CreatedInvestigationJobState {
+	return []CreatedInvestigationJobState{
+		CreatedInvestigationJobStateStarted,
+		CreatedInvestigationJobStateCompleted,
+		CreatedInvestigationJobStateFailed,
+		CreatedInvestigationJobStateUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreatedInvestigationJobState) IsExact() bool {
 	if e != nil {

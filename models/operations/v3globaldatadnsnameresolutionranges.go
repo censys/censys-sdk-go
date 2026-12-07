@@ -37,6 +37,18 @@ const (
 func (e V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypes) ToPointer() *V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypes {
 	return &e
 }
+
+// V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesValues returns every known V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypes value in schema order.
+func V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesValues() []V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypes {
+	return []V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypes{
+		V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesA,
+		V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesAaaa,
+		V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesMx,
+		V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesNs,
+		V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesSoa,
+		V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypesTxt,
+	}
+}
 func (e *V3GlobaldataDNSNameResolutionRangesQueryParamRecordTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

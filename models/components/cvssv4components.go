@@ -15,6 +15,15 @@ func (e CVSSv4ComponentsAttackComplexity) ToPointer() *CVSSv4ComponentsAttackCom
 	return &e
 }
 
+// CVSSv4ComponentsAttackComplexityValues returns every known CVSSv4ComponentsAttackComplexity value in schema order.
+func CVSSv4ComponentsAttackComplexityValues() []CVSSv4ComponentsAttackComplexity {
+	return []CVSSv4ComponentsAttackComplexity{
+		CVSSv4ComponentsAttackComplexityUnknown,
+		CVSSv4ComponentsAttackComplexityLow,
+		CVSSv4ComponentsAttackComplexityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CVSSv4ComponentsAttackComplexity) IsExact() bool {
 	if e != nil {
@@ -36,6 +45,15 @@ const (
 
 func (e AttackRequirements) ToPointer() *AttackRequirements {
 	return &e
+}
+
+// AttackRequirementsValues returns every known AttackRequirements value in schema order.
+func AttackRequirementsValues() []AttackRequirements {
+	return []AttackRequirements{
+		AttackRequirementsUnknown,
+		AttackRequirementsNone,
+		AttackRequirementsPresent,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -64,6 +82,17 @@ func (e CVSSv4ComponentsAttackVector) ToPointer() *CVSSv4ComponentsAttackVector 
 	return &e
 }
 
+// CVSSv4ComponentsAttackVectorValues returns every known CVSSv4ComponentsAttackVector value in schema order.
+func CVSSv4ComponentsAttackVectorValues() []CVSSv4ComponentsAttackVector {
+	return []CVSSv4ComponentsAttackVector{
+		CVSSv4ComponentsAttackVectorUnknown,
+		CVSSv4ComponentsAttackVectorNetwork,
+		CVSSv4ComponentsAttackVectorAdjacent,
+		CVSSv4ComponentsAttackVectorLocal,
+		CVSSv4ComponentsAttackVectorPhysical,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CVSSv4ComponentsAttackVector) IsExact() bool {
 	if e != nil {
@@ -85,6 +114,15 @@ const (
 
 func (e Automatable) ToPointer() *Automatable {
 	return &e
+}
+
+// AutomatableValues returns every known Automatable value in schema order.
+func AutomatableValues() []Automatable {
+	return []Automatable{
+		AutomatableUnknown,
+		AutomatableNo,
+		AutomatableYes,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -112,6 +150,16 @@ func (e CVSSv4ComponentsAvailability) ToPointer() *CVSSv4ComponentsAvailability 
 	return &e
 }
 
+// CVSSv4ComponentsAvailabilityValues returns every known CVSSv4ComponentsAvailability value in schema order.
+func CVSSv4ComponentsAvailabilityValues() []CVSSv4ComponentsAvailability {
+	return []CVSSv4ComponentsAvailability{
+		CVSSv4ComponentsAvailabilityUnknown,
+		CVSSv4ComponentsAvailabilityNone,
+		CVSSv4ComponentsAvailabilityLow,
+		CVSSv4ComponentsAvailabilityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CVSSv4ComponentsAvailability) IsExact() bool {
 	if e != nil {
@@ -135,6 +183,16 @@ const (
 
 func (e CVSSv4ComponentsConfidentiality) ToPointer() *CVSSv4ComponentsConfidentiality {
 	return &e
+}
+
+// CVSSv4ComponentsConfidentialityValues returns every known CVSSv4ComponentsConfidentiality value in schema order.
+func CVSSv4ComponentsConfidentialityValues() []CVSSv4ComponentsConfidentiality {
+	return []CVSSv4ComponentsConfidentiality{
+		CVSSv4ComponentsConfidentialityUnknown,
+		CVSSv4ComponentsConfidentialityNone,
+		CVSSv4ComponentsConfidentialityLow,
+		CVSSv4ComponentsConfidentialityHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -162,6 +220,16 @@ func (e CVSSv4ComponentsIntegrity) ToPointer() *CVSSv4ComponentsIntegrity {
 	return &e
 }
 
+// CVSSv4ComponentsIntegrityValues returns every known CVSSv4ComponentsIntegrity value in schema order.
+func CVSSv4ComponentsIntegrityValues() []CVSSv4ComponentsIntegrity {
+	return []CVSSv4ComponentsIntegrity{
+		CVSSv4ComponentsIntegrityUnknown,
+		CVSSv4ComponentsIntegrityNone,
+		CVSSv4ComponentsIntegrityLow,
+		CVSSv4ComponentsIntegrityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CVSSv4ComponentsIntegrity) IsExact() bool {
 	if e != nil {
@@ -185,6 +253,16 @@ const (
 
 func (e CVSSv4ComponentsPrivilegesRequired) ToPointer() *CVSSv4ComponentsPrivilegesRequired {
 	return &e
+}
+
+// CVSSv4ComponentsPrivilegesRequiredValues returns every known CVSSv4ComponentsPrivilegesRequired value in schema order.
+func CVSSv4ComponentsPrivilegesRequiredValues() []CVSSv4ComponentsPrivilegesRequired {
+	return []CVSSv4ComponentsPrivilegesRequired{
+		CVSSv4ComponentsPrivilegesRequiredUnknown,
+		CVSSv4ComponentsPrivilegesRequiredNone,
+		CVSSv4ComponentsPrivilegesRequiredLow,
+		CVSSv4ComponentsPrivilegesRequiredHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -212,6 +290,17 @@ func (e ProviderUrgency) ToPointer() *ProviderUrgency {
 	return &e
 }
 
+// ProviderUrgencyValues returns every known ProviderUrgency value in schema order.
+func ProviderUrgencyValues() []ProviderUrgency {
+	return []ProviderUrgency{
+		ProviderUrgencyUnknown,
+		ProviderUrgencyClear,
+		ProviderUrgencyGreen,
+		ProviderUrgencyAmber,
+		ProviderUrgencyRed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ProviderUrgency) IsExact() bool {
 	if e != nil {
@@ -236,6 +325,16 @@ func (e Recovery) ToPointer() *Recovery {
 	return &e
 }
 
+// RecoveryValues returns every known Recovery value in schema order.
+func RecoveryValues() []Recovery {
+	return []Recovery{
+		RecoveryUnknown,
+		RecoveryAutomatic,
+		RecoveryUser,
+		RecoveryIrrecoverable,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Recovery) IsExact() bool {
 	if e != nil {
@@ -257,6 +356,15 @@ const (
 
 func (e Safety) ToPointer() *Safety {
 	return &e
+}
+
+// SafetyValues returns every known Safety value in schema order.
+func SafetyValues() []Safety {
+	return []Safety{
+		SafetyUnknown,
+		SafetyNegligible,
+		SafetyPresent,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -283,6 +391,15 @@ func (e CVSSv4ComponentsUserInteraction) ToPointer() *CVSSv4ComponentsUserIntera
 	return &e
 }
 
+// CVSSv4ComponentsUserInteractionValues returns every known CVSSv4ComponentsUserInteraction value in schema order.
+func CVSSv4ComponentsUserInteractionValues() []CVSSv4ComponentsUserInteraction {
+	return []CVSSv4ComponentsUserInteraction{
+		CVSSv4ComponentsUserInteractionUnknown,
+		CVSSv4ComponentsUserInteractionNone,
+		CVSSv4ComponentsUserInteractionRequired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CVSSv4ComponentsUserInteraction) IsExact() bool {
 	if e != nil {
@@ -304,6 +421,15 @@ const (
 
 func (e ValueDensity) ToPointer() *ValueDensity {
 	return &e
+}
+
+// ValueDensityValues returns every known ValueDensity value in schema order.
+func ValueDensityValues() []ValueDensity {
+	return []ValueDensity{
+		ValueDensityUnknown,
+		ValueDensityDiffuse,
+		ValueDensityConcentrated,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -328,6 +454,16 @@ const (
 
 func (e VulnerabilityResponseEffort) ToPointer() *VulnerabilityResponseEffort {
 	return &e
+}
+
+// VulnerabilityResponseEffortValues returns every known VulnerabilityResponseEffort value in schema order.
+func VulnerabilityResponseEffortValues() []VulnerabilityResponseEffort {
+	return []VulnerabilityResponseEffort{
+		VulnerabilityResponseEffortUnknown,
+		VulnerabilityResponseEffortLow,
+		VulnerabilityResponseEffortModerate,
+		VulnerabilityResponseEffortHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

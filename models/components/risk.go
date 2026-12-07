@@ -14,6 +14,15 @@ func (e RiskSource) ToPointer() *RiskSource {
 	return &e
 }
 
+// RiskSourceValues returns every known RiskSource value in schema order.
+func RiskSourceValues() []RiskSource {
+	return []RiskSource{
+		RiskSourceUnknown,
+		RiskSourceCensys,
+		RiskSourceCve,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RiskSource) IsExact() bool {
 	if e != nil {
@@ -37,6 +46,17 @@ const (
 
 func (e Severity) ToPointer() *Severity {
 	return &e
+}
+
+// SeverityValues returns every known Severity value in schema order.
+func SeverityValues() []Severity {
+	return []Severity{
+		SeverityUnknown,
+		SeverityLow,
+		SeverityMedium,
+		SeverityHigh,
+		SeverityCritical,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -63,6 +83,18 @@ const (
 
 func (e RiskSource1) ToPointer() *RiskSource1 {
 	return &e
+}
+
+// RiskSource1Values returns every known RiskSource1 value in schema order.
+func RiskSource1Values() []RiskSource1 {
+	return []RiskSource1{
+		RiskSource1Unknown,
+		RiskSource1Censys,
+		RiskSource1Recog,
+		RiskSource1Wappalyzer,
+		RiskSource1ThirdParty,
+		RiskSource1HTMLMetaExtractor,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

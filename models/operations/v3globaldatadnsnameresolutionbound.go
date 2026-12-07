@@ -37,6 +37,18 @@ const (
 func (e V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypes) ToPointer() *V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypes {
 	return &e
 }
+
+// V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesValues returns every known V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypes value in schema order.
+func V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesValues() []V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypes {
+	return []V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypes{
+		V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesA,
+		V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesAaaa,
+		V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesMx,
+		V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesNs,
+		V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesSoa,
+		V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypesTxt,
+	}
+}
 func (e *V3GlobaldataDNSNameResolutionBoundQueryParamRecordTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

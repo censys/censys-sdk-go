@@ -77,6 +77,17 @@ const (
 func (e TargetTransportProtocol) ToPointer() *TargetTransportProtocol {
 	return &e
 }
+
+// TargetTransportProtocolValues returns every known TargetTransportProtocol value in schema order.
+func TargetTransportProtocolValues() []TargetTransportProtocol {
+	return []TargetTransportProtocol{
+		TargetTransportProtocolUnknown,
+		TargetTransportProtocolTCP,
+		TargetTransportProtocolUDP,
+		TargetTransportProtocolIcmp,
+		TargetTransportProtocolQuic,
+	}
+}
 func (e *TargetTransportProtocol) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

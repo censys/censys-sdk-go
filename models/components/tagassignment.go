@@ -21,6 +21,16 @@ func (e TagAssignmentAssetType) ToPointer() *TagAssignmentAssetType {
 	return &e
 }
 
+// TagAssignmentAssetTypeValues returns every known TagAssignmentAssetType value in schema order.
+func TagAssignmentAssetTypeValues() []TagAssignmentAssetType {
+	return []TagAssignmentAssetType{
+		TagAssignmentAssetTypeHost,
+		TagAssignmentAssetTypeCertificate,
+		TagAssignmentAssetTypeWebProperty,
+		TagAssignmentAssetTypeUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TagAssignmentAssetType) IsExact() bool {
 	if e != nil {

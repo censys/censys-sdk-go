@@ -15,6 +15,15 @@ func (e KEVSource) ToPointer() *KEVSource {
 	return &e
 }
 
+// KEVSourceValues returns every known KEVSource value in schema order.
+func KEVSourceValues() []KEVSource {
+	return []KEVSource{
+		KEVSourceUnknown,
+		KEVSourceCisa,
+		KEVSourceThirdParty,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KEVSource) IsExact() bool {
 	if e != nil {

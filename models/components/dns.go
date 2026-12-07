@@ -32,6 +32,32 @@ func (e RCode) ToPointer() *RCode {
 	return &e
 }
 
+// RCodeValues returns every known RCode value in schema order.
+func RCodeValues() []RCode {
+	return []RCode{
+		RCodeUnknown,
+		RCodeSuccess,
+		RCodeFormatError,
+		RCodeServerFailure,
+		RCodeNameError,
+		RCodeNotImplemented,
+		RCodeRefused,
+		RCodeYxDomain,
+		RCodeYxRrset,
+		RCodeNxRrset,
+		RCodeNotAuth,
+		RCodeNotZone,
+		RCodeBadSig,
+		RCodeBadKey,
+		RCodeBadTime,
+		RCodeBadMode,
+		RCodeBadName,
+		RCodeBadAlg,
+		RCodeBadTrunc,
+		RCodeBadCookie,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RCode) IsExact() bool {
 	if e != nil {
@@ -56,6 +82,17 @@ const (
 
 func (e ServerType) ToPointer() *ServerType {
 	return &e
+}
+
+// ServerTypeValues returns every known ServerType value in schema order.
+func ServerTypeValues() []ServerType {
+	return []ServerType{
+		ServerTypeUnknown,
+		ServerTypeRecursiveResolver,
+		ServerTypeAuthoritative,
+		ServerTypeForwarding,
+		ServerTypeRedirecting,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
