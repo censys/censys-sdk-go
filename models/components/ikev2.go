@@ -3,9 +3,20 @@
 package components
 
 type IkeV2 struct {
-	AcceptedProposal   *bool    `json:"accepted_proposal,omitempty"`
-	NotifyMessageTypes []int    `json:"notify_message_types,omitempty"`
-	VendorIds          []string `json:"vendor_ids,omitempty"`
+	AcceptedProposal *bool `json:"accepted_proposal,omitempty"`
+	// Classical key exchange groups the responder accepted as the key exchange on their own, e.g. ecp384, in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts. A group accepted only as part of a hybrid key exchange appears in selection but not here.
+	DhGroups []string `json:"dh_groups,omitempty"`
+	// Key exchange probes, one entry per group set probed, in the order the sets are defined: the groups offered, the group the responder chose, the result and how the groups were offered.
+	GroupProbes []IkeGroupProbe `json:"group_probes,omitempty"`
+	// The responder signalled support for the IKE_INTERMEDIATE exchange.
+	IntermediateExchangeSupported *bool `json:"intermediate_exchange_supported,omitempty"`
+	NotifyMessageTypes            []int `json:"notify_message_types,omitempty"`
+	// The responder signalled support for postquantum preshared keys (PPK).
+	PpkSupported *bool `json:"ppk_supported,omitempty"`
+	// ML-KEM key exchange groups the responder accepted, e.g. mlkem768, offered either as the key exchange or in a hybrid key exchange (as an additional key exchange, RFC 9370), in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts.
+	PqcGroups []string      `json:"pqc_groups,omitempty"`
+	Selection *IkeSelection `json:"selection,omitempty"`
+	VendorIds []string      `json:"vendor_ids,omitempty"`
 }
 
 func (i *IkeV2) GetAcceptedProposal() *bool {
@@ -15,11 +26,53 @@ func (i *IkeV2) GetAcceptedProposal() *bool {
 	return i.AcceptedProposal
 }
 
+func (i *IkeV2) GetDhGroups() []string {
+	if i == nil {
+		return nil
+	}
+	return i.DhGroups
+}
+
+func (i *IkeV2) GetGroupProbes() []IkeGroupProbe {
+	if i == nil {
+		return nil
+	}
+	return i.GroupProbes
+}
+
+func (i *IkeV2) GetIntermediateExchangeSupported() *bool {
+	if i == nil {
+		return nil
+	}
+	return i.IntermediateExchangeSupported
+}
+
 func (i *IkeV2) GetNotifyMessageTypes() []int {
 	if i == nil {
 		return nil
 	}
 	return i.NotifyMessageTypes
+}
+
+func (i *IkeV2) GetPpkSupported() *bool {
+	if i == nil {
+		return nil
+	}
+	return i.PpkSupported
+}
+
+func (i *IkeV2) GetPqcGroups() []string {
+	if i == nil {
+		return nil
+	}
+	return i.PqcGroups
+}
+
+func (i *IkeV2) GetSelection() *IkeSelection {
+	if i == nil {
+		return nil
+	}
+	return i.Selection
 }
 
 func (i *IkeV2) GetVendorIds() []string {

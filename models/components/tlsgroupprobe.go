@@ -2,34 +2,34 @@
 
 package components
 
-// Result - accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
-type Result string
+// TLSGroupProbeResult - accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
+type TLSGroupProbeResult string
 
 const (
-	ResultUnknown  Result = ""
-	ResultAccepted Result = "accepted"
-	ResultRefused  Result = "refused"
-	ResultError    Result = "error"
-	ResultClosed   Result = "closed"
+	TLSGroupProbeResultUnknown  TLSGroupProbeResult = ""
+	TLSGroupProbeResultAccepted TLSGroupProbeResult = "accepted"
+	TLSGroupProbeResultRefused  TLSGroupProbeResult = "refused"
+	TLSGroupProbeResultError    TLSGroupProbeResult = "error"
+	TLSGroupProbeResultClosed   TLSGroupProbeResult = "closed"
 )
 
-func (e Result) ToPointer() *Result {
+func (e TLSGroupProbeResult) ToPointer() *TLSGroupProbeResult {
 	return &e
 }
 
-// ResultValues returns every known Result value in schema order.
-func ResultValues() []Result {
-	return []Result{
-		ResultUnknown,
-		ResultAccepted,
-		ResultRefused,
-		ResultError,
-		ResultClosed,
+// TLSGroupProbeResultValues returns every known TLSGroupProbeResult value in schema order.
+func TLSGroupProbeResultValues() []TLSGroupProbeResult {
+	return []TLSGroupProbeResult{
+		TLSGroupProbeResultUnknown,
+		TLSGroupProbeResultAccepted,
+		TLSGroupProbeResultRefused,
+		TLSGroupProbeResultError,
+		TLSGroupProbeResultClosed,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Result) IsExact() bool {
+func (e *TLSGroupProbeResult) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "", "accepted", "refused", "error", "closed":
@@ -43,7 +43,7 @@ type TLSGroupProbe struct {
 	// Key exchange groups offered on this connection, in order.
 	Offered []string `json:"offered,omitempty"`
 	// accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
-	Result *Result `json:"result,omitempty"`
+	Result *TLSGroupProbeResult `json:"result,omitempty"`
 	// Offered group the server chose; set only when the result is accepted.
 	Selected *string `json:"selected,omitempty"`
 }
@@ -55,7 +55,7 @@ func (t *TLSGroupProbe) GetOffered() []string {
 	return t.Offered
 }
 
-func (t *TLSGroupProbe) GetResult() *Result {
+func (t *TLSGroupProbe) GetResult() *TLSGroupProbeResult {
 	if t == nil {
 		return nil
 	}
