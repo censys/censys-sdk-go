@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: dd356d71-a925-4f66-b592-b02d88cf4bdc
 management:
-  docChecksum: 8c1980c6ff1816e35d804d66c60b8c51
-  docVersion: 1.0.167
+  docChecksum: 446d6841ddd219c3b6c8080ae154ebdb
+  docVersion: 1.0.168
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.27.7
-  configChecksum: 22191aa54751bcc2ab17534e7c889039
+  releaseVersion: 0.27.8
+  configChecksum: 372ce9de15eee1bbc31a126989974253
   repoURL: https://github.com/censys/censys-sdk-go.git
   installationURL: https://github.com/censys/censys-sdk-go
 persistentEdits:
-  generation_id: 1961f36b-5ede-4896-889e-83f77df1b2f5
-  pristine_commit_hash: 1f5c63f6e3720fbd0f8affccf849d9daa5ea8410
-  pristine_tree_hash: fe5a3ef699dc51b9a02ef75ea973661f14c98593
+  generation_id: 6dcbed98-141e-4251-854f-ff629aa42641
+  pristine_commit_hash: b814561d908f9b583c96a1cae6e4ee85328402d0
+  pristine_tree_hash: 9937491df414e7a2da5626b016504938cb5f8a65
 features:
   go:
     acceptHeaders: 2.81.2
@@ -1261,14 +1261,22 @@ trackedFiles:
     id: 18c802654f36
     last_write_checksum: sha1:9ba3c069bb8ab6eb658072f05ff763e1b0e1ad54
     pristine_git_object: 514b9ba1757c93bffac038f7971016abd7131045
+  docs/models/components/ikegroupprobe.md:
+    id: 0713766b3b7c
+    last_write_checksum: sha1:9207c4271bb2ac80f120b6438c339d0043b899a6
+    pristine_git_object: a1df515a97e812e393ca4ed12dcf3e8158c84583
+  docs/models/components/ikeselection.md:
+    id: 512af0b42261
+    last_write_checksum: sha1:60d3a44d7ed2e8658d18ff5be46d2ed835e6773d
+    pristine_git_object: 5e9bb914b8f509f3d70d1ec0540623b9500327d1
   docs/models/components/ikev1.md:
     id: 5361005135f7
-    last_write_checksum: sha1:7678d0fc46cd6557f920f424f0e18aa312f8a81d
-    pristine_git_object: ac006998c894fe7e260791b6d9df7909831bc6e6
+    last_write_checksum: sha1:b8450787e6c4fd8a77809300053b8e2402a9e2a0
+    pristine_git_object: 42604d525e77431403e2441d163b4fd2697a55f9
   docs/models/components/ikev2.md:
     id: 41798fcfce15
-    last_write_checksum: sha1:4a373473382e31ced79055c1e8a02576dd2e03e0
-    pristine_git_object: 11f72f8da87754289e083d3d4951fd33aed6450c
+    last_write_checksum: sha1:bfc8a75708def76cbde86fae0c2d4ba4b8b25148
+    pristine_git_object: dbab96bfa5246e8d6958d7e2bec2142adecb6d98
   docs/models/components/imagecapabilities.md:
     id: 28f13e249a41
     last_write_checksum: sha1:98eb6179a7c12f32ebd8c1f8ab91725eba226b6a
@@ -1469,6 +1477,10 @@ trackedFiles:
     id: 51e31d4d2eef
     last_write_checksum: sha1:e0eb4e51dc139214cc02a58186eef92262a0a8ad
     pristine_git_object: fbc7244e885a42a298993b80fb9fad63071e9769
+  docs/models/components/kind.md:
+    id: 72cd1832e8b4
+    last_write_checksum: sha1:2427f59bd372f875b4063c1c9587f97436d28ac6
+    pristine_git_object: dcadc24f90241479ea6a34343044947a971fd323
   docs/models/components/knxip.md:
     id: c07afedec308
     last_write_checksum: sha1:43a7c7d8c30a09daa931b31af12d7284d3c06168
@@ -2575,8 +2587,8 @@ trackedFiles:
     pristine_git_object: f79668aaa37e7e2d854a16f505d7b37782d0b91a
   docs/models/components/result.md:
     id: 8be744b3a927
-    last_write_checksum: sha1:d5d266a68cec8fbada257ebd44cf6bbe7d951b9f
-    pristine_git_object: d707166c92086ffa706ca6373143c84e3deb8cca
+    last_write_checksum: sha1:dbc2ea3f018b0febcc998a4f28e3bbdce9ee45dd
+    pristine_git_object: b05b3d8367e36a99734b4e268ef37870ea3dd970
   docs/models/components/reversednsresolved.md:
     id: af18edeeeecd
     last_write_checksum: sha1:00aa3b6522c752abf044e809c7036c356fc240e6
@@ -3255,8 +3267,12 @@ trackedFiles:
     pristine_git_object: 1ea6edb35faef41449f3626745006c3bb5887a0e
   docs/models/components/tlsgroupprobe.md:
     id: b0ab9cb09942
-    last_write_checksum: sha1:0a31d74b81df2abad2aaffb111f7c48624217429
-    pristine_git_object: 94db3298c377741ca25ba1b67eb758c32ae4587e
+    last_write_checksum: sha1:b9823f74512a02fc28bb0a731939becdbc02bb44
+    pristine_git_object: 8e147cc3cac3a489ad774f30b0e8378b9b57a962
+  docs/models/components/tlsgroupproberesult.md:
+    id: b905e6cd986a
+    last_write_checksum: sha1:7b63e1170f14b1868f47a94189a33bca5b545bb4
+    pristine_git_object: 9b0ac696a94ba9116de91318456549c5c3508b41
   docs/models/components/tlsversiondata.md:
     id: 343b20667dd4
     last_write_checksum: sha1:49c3a6b985637375d9a9fa7b670a58382280c170
@@ -5625,14 +5641,22 @@ trackedFiles:
     id: f9c0274fbd77
     last_write_checksum: sha1:beb2e6c3a06525728ed5b1b047685da099d3c34f
     pristine_git_object: e0aa5bf36ae7153bf46a5d6175c11a77be136995
+  models/components/ikegroupprobe.go:
+    id: 6f1fedb7df25
+    last_write_checksum: sha1:bfccad66269927c59c57b67492be201269a8c99d
+    pristine_git_object: 14c5ab051d2753b2aac8d845287b7b5b272132cd
+  models/components/ikeselection.go:
+    id: 2cc5820f4e29
+    last_write_checksum: sha1:9379e1f324af8df5fc95253703bb636bcbbe24f8
+    pristine_git_object: f31c8391de23ca9d6cf911bb07933108f0c17656
   models/components/ikev1.go:
     id: 5f576ebd8c66
-    last_write_checksum: sha1:f1067009a3c90c187b3bc87a73208d284852d3dd
-    pristine_git_object: 9e02ceb6306261d07289422f9abbb7feb2b941c2
+    last_write_checksum: sha1:fbe9b50a99d83fbe8ef78c556b2d0761afb247ad
+    pristine_git_object: f7b4926990b22ad82bcd5fe826b1d64813b0af1d
   models/components/ikev2.go:
     id: 0374e0d543af
-    last_write_checksum: sha1:f55c8a5a54cbcf0430ad799dedf9eaad57368c0a
-    pristine_git_object: 08c9f1a68cc412e54101dd85dbec4c4163ef3a2b
+    last_write_checksum: sha1:a71e44f4ae9e63a287a3a8b407432a70839adde4
+    pristine_git_object: 329e38db6abfbe0558323f9b45c4d40b9af59a75
   models/components/imagecapabilities.go:
     id: 1fca960cfa50
     last_write_checksum: sha1:b3679bc3ecac4520626587780fda56a020feb8f8
@@ -7431,8 +7455,8 @@ trackedFiles:
     pristine_git_object: e73a4088fe9046feaebb94fc2ec31dd3c257bf4c
   models/components/tlsgroupprobe.go:
     id: 73932d553890
-    last_write_checksum: sha1:6aff7273a2db78ba216850401b78cfdc270b24a7
-    pristine_git_object: 3193dc540765eda2b0795f141cad8462c5768d59
+    last_write_checksum: sha1:44b922ae92edcd52b1f28a4d2c583d579385b180
+    pristine_git_object: b7f3196532cb71fc348e082f5a8b45a19d8f2186
   models/components/tlsversiondata.go:
     id: 605c742f517a
     last_write_checksum: sha1:d65c11fa91d9d0c6f6526d9549133e2c2f07e96b
@@ -7983,8 +8007,8 @@ trackedFiles:
     pristine_git_object: 767002c7898128324d8741ce9c534bd466492169
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:8b530fe1517a4c9c5c211d1ffe9d3a22bfea8a83
-    pristine_git_object: d9b5217f1585b90c3385273441b2fcdcb5625b55
+    last_write_checksum: sha1:0ce97fe3bc96d779311e87035b8b5299bccb6031
+    pristine_git_object: b44e7e7e85c25ae7a1cef2e954b3d10479994973
   tagsandcomments.go:
     id: 704f0d5567ec
     last_write_checksum: sha1:29b5349ead305050433030b30876e0741a058b00

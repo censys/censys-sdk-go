@@ -5,8 +5,13 @@ package components
 type IkeV1 struct {
 	// Did the host accept our security proposal? When false, the host responded with an error.
 	AcceptedProposal *bool `json:"accepted_proposal,omitempty"`
+	// Classical key exchange groups the responder accepted as the key exchange on their own, e.g. modp2048, in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts.
+	DhGroups []string `json:"dh_groups,omitempty"`
+	// Key exchange probes, one entry per group set probed, in the order the sets are defined: the groups offered, the group the responder chose, the result and how the groups were offered.
+	GroupProbes []IkeGroupProbe `json:"group_probes,omitempty"`
 	// Which types of NOTIFY messages did the host send us?
-	NotifyMessageTypes []int `json:"notify_message_types,omitempty"`
+	NotifyMessageTypes []int         `json:"notify_message_types,omitempty"`
+	Selection          *IkeSelection `json:"selection,omitempty"`
 	// The list of Vendor ID "extensions" the host claimed to support in its handshake
 	VendorIds []string `json:"vendor_ids,omitempty"`
 }
@@ -18,11 +23,32 @@ func (i *IkeV1) GetAcceptedProposal() *bool {
 	return i.AcceptedProposal
 }
 
+func (i *IkeV1) GetDhGroups() []string {
+	if i == nil {
+		return nil
+	}
+	return i.DhGroups
+}
+
+func (i *IkeV1) GetGroupProbes() []IkeGroupProbe {
+	if i == nil {
+		return nil
+	}
+	return i.GroupProbes
+}
+
 func (i *IkeV1) GetNotifyMessageTypes() []int {
 	if i == nil {
 		return nil
 	}
 	return i.NotifyMessageTypes
+}
+
+func (i *IkeV1) GetSelection() *IkeSelection {
+	if i == nil {
+		return nil
+	}
+	return i.Selection
 }
 
 func (i *IkeV1) GetVendorIds() []string {

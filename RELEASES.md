@@ -619,3 +619,13 @@ Based on:
 - [go v0.27.7] .
 ### Releases
 - [Go v0.27.7] https://github.com/censys/censys-sdk-go/releases/tag/v0.27.7 - .
+
+## 2026-12-08 00:13:35
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.27.8] .
+### Releases
+- [Go v0.27.8] https://github.com/censys/censys-sdk-go/releases/tag/v0.27.8 - .
