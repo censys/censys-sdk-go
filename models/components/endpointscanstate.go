@@ -40,6 +40,7 @@ func (e *EndpointScanStateTransportProtocol) IsExact() bool {
 
 type EndpointScanState struct {
 	Argocd            *Argocd                             `json:"argocd,omitempty"`
+	Aspnet            *Aspnet                             `json:"aspnet,omitempty"`
 	Banner            *string                             `json:"banner,omitempty"`
 	BannerHashSha256  *string                             `json:"banner_hash_sha256,omitempty"`
 	ChromeDevtools    *ChromeDevtools                     `json:"chrome_devtools,omitempty"`
@@ -87,6 +88,13 @@ func (e *EndpointScanState) GetArgocd() *Argocd {
 		return nil
 	}
 	return e.Argocd
+}
+
+func (e *EndpointScanState) GetAspnet() *Aspnet {
+	if e == nil {
+		return nil
+	}
+	return e.Aspnet
 }
 
 func (e *EndpointScanState) GetBanner() *string {

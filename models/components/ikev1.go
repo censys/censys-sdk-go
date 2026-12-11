@@ -12,6 +12,10 @@ type IkeV1 struct {
 	// Which types of NOTIFY messages did the host send us?
 	NotifyMessageTypes []int         `json:"notify_message_types,omitempty"`
 	Selection          *IkeSelection `json:"selection,omitempty"`
+	// The same vendor IDs as vendor_ids, in the same order, shown as hex: most are binary (often MD5 hashes) and unreadable as UTF-8.
+	VendorIDHex []string `json:"vendor_id_hex,omitempty"`
+	// Readable names for vendor_ids, in the same order and each once: the vendor or extension a known vendor ID stands for, e.g. NAT-T (RFC 3947), or the vendor ID itself if it is printable ASCII. Others are left out.
+	VendorIDNames []string `json:"vendor_id_names,omitempty"`
 	// The list of Vendor ID "extensions" the host claimed to support in its handshake
 	VendorIds []string `json:"vendor_ids,omitempty"`
 }
@@ -49,6 +53,20 @@ func (i *IkeV1) GetSelection() *IkeSelection {
 		return nil
 	}
 	return i.Selection
+}
+
+func (i *IkeV1) GetVendorIDHex() []string {
+	if i == nil {
+		return nil
+	}
+	return i.VendorIDHex
+}
+
+func (i *IkeV1) GetVendorIDNames() []string {
+	if i == nil {
+		return nil
+	}
+	return i.VendorIDNames
 }
 
 func (i *IkeV1) GetVendorIds() []string {
