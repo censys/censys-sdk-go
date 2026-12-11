@@ -16,7 +16,11 @@ type IkeV2 struct {
 	// ML-KEM key exchange groups the responder accepted, e.g. mlkem768, offered either as the key exchange or in a hybrid key exchange (as an additional key exchange, RFC 9370), in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts.
 	PqcGroups []string      `json:"pqc_groups,omitempty"`
 	Selection *IkeSelection `json:"selection,omitempty"`
-	VendorIds []string      `json:"vendor_ids,omitempty"`
+	// The same vendor IDs as vendor_ids, in the same order, shown as hex: most are binary (often MD5 hashes) and unreadable as UTF-8.
+	VendorIDHex []string `json:"vendor_id_hex,omitempty"`
+	// Readable names for vendor_ids, in the same order and each once: the vendor or extension a known vendor ID stands for, e.g. NAT-T (RFC 3947), or the vendor ID itself if it is printable ASCII. Others are left out.
+	VendorIDNames []string `json:"vendor_id_names,omitempty"`
+	VendorIds     []string `json:"vendor_ids,omitempty"`
 }
 
 func (i *IkeV2) GetAcceptedProposal() *bool {
@@ -73,6 +77,20 @@ func (i *IkeV2) GetSelection() *IkeSelection {
 		return nil
 	}
 	return i.Selection
+}
+
+func (i *IkeV2) GetVendorIDHex() []string {
+	if i == nil {
+		return nil
+	}
+	return i.VendorIDHex
+}
+
+func (i *IkeV2) GetVendorIDNames() []string {
+	if i == nil {
+		return nil
+	}
+	return i.VendorIDNames
 }
 
 func (i *IkeV2) GetVendorIds() []string {

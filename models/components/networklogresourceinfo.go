@@ -7,20 +7,32 @@ type NetworkLogResourceInfo struct {
 	Host *string `json:"host,omitempty"`
 	// MD5 hash of the resource content.
 	Md5 *string `json:"md5,omitempty"`
+	// HTTP request method (e.g., GET, POST).
+	Method *string `json:"method,omitempty"`
 	// MIME type of the resource.
 	MimeType *string `json:"mime_type,omitempty"`
 	// Path from the URL.
 	Path *string `json:"path,omitempty"`
 	// Port from the URL.
 	Port *string `json:"port,omitempty"`
+	// Protocol the response was received over (e.g., http/1.1, h2, h3).
+	Protocol *string `json:"protocol,omitempty"`
+	// Absolute URL from the Location header of a 3xx response.
+	RedirectTo *string `json:"redirect_to,omitempty"`
+	// What the browser loaded the resource as (e.g., document, script, stylesheet, image, xhr).
+	ResourceType *string `json:"resource_type,omitempty"`
 	// URL scheme (e.g., http, https).
 	Scheme *string `json:"scheme,omitempty"`
+	// IP address of the server that sent the response.
+	ServerIP *string `json:"server_ip,omitempty"`
 	// SHA-1 hash of the resource content.
 	Sha1 *string `json:"sha1,omitempty"`
 	// SHA-256 hash of the resource content.
 	Sha256 *string `json:"sha256,omitempty"`
 	// Size of the resource in bytes.
 	Size *int `json:"size,omitempty"`
+	// HTTP status code of the response.
+	StatusCode *int `json:"status_code,omitempty"`
 	// Full URL of the resource.
 	URL *string `json:"url,omitempty"`
 }
@@ -37,6 +49,13 @@ func (n *NetworkLogResourceInfo) GetMd5() *string {
 		return nil
 	}
 	return n.Md5
+}
+
+func (n *NetworkLogResourceInfo) GetMethod() *string {
+	if n == nil {
+		return nil
+	}
+	return n.Method
 }
 
 func (n *NetworkLogResourceInfo) GetMimeType() *string {
@@ -60,11 +79,39 @@ func (n *NetworkLogResourceInfo) GetPort() *string {
 	return n.Port
 }
 
+func (n *NetworkLogResourceInfo) GetProtocol() *string {
+	if n == nil {
+		return nil
+	}
+	return n.Protocol
+}
+
+func (n *NetworkLogResourceInfo) GetRedirectTo() *string {
+	if n == nil {
+		return nil
+	}
+	return n.RedirectTo
+}
+
+func (n *NetworkLogResourceInfo) GetResourceType() *string {
+	if n == nil {
+		return nil
+	}
+	return n.ResourceType
+}
+
 func (n *NetworkLogResourceInfo) GetScheme() *string {
 	if n == nil {
 		return nil
 	}
 	return n.Scheme
+}
+
+func (n *NetworkLogResourceInfo) GetServerIP() *string {
+	if n == nil {
+		return nil
+	}
+	return n.ServerIP
 }
 
 func (n *NetworkLogResourceInfo) GetSha1() *string {
@@ -86,6 +133,13 @@ func (n *NetworkLogResourceInfo) GetSize() *int {
 		return nil
 	}
 	return n.Size
+}
+
+func (n *NetworkLogResourceInfo) GetStatusCode() *int {
+	if n == nil {
+		return nil
+	}
+	return n.StatusCode
 }
 
 func (n *NetworkLogResourceInfo) GetURL() *string {
