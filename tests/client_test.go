@@ -3,7 +3,9 @@ package main
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
+	"math/rand/v2"
 	"os"
 	"testing"
 	"time"
@@ -11,6 +13,8 @@ import (
 	sdk "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
+	"github.com/censys/censys-sdk-go/models/sdkerrors"
+	"github.com/censys/censys-sdk-go/retry"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
@@ -42,6 +46,17 @@ func (s *SDKTestSuite) SetupSuite() {
 	s.client = sdk.New(
 		sdk.WithSecurity(apiKey),
 		sdk.WithOrganizationID(orgID),
+		// The test suites of all SDKs share one user, so requests can collide
+		// on its concurrency limit (429). Retry with backoff.
+		sdk.WithRetryConfig(retry.Config{
+			Strategy: "backoff",
+			Backoff: &retry.BackoffStrategy{
+				InitialInterval: 500,
+				MaxInterval:     5000,
+				Exponent:        1.5,
+				MaxElapsedTime:  20000,
+			},
+		}),
 	)
 	s.ctx = context.Background()
 }
@@ -121,8 +136,9 @@ func (s *SDKTestSuite) TestGlobalData_GetHost() {
 }
 
 func (s *SDKTestSuite) TestGlobalData_GetHostTimeline() {
-	startTime := mustParseTime("2025-03-20T00:00:00Z")
-	endTime := mustParseTime("2025-03-22T00:00:00Z")
+	// start_time is the newest bound, end_time the oldest.
+	startTime := time.Now().UTC().Add(-24 * time.Hour)
+	endTime := startTime.Add(-48 * time.Hour)
 	res, err := s.client.GlobalData.GetHostTimeline(s.ctx, operations.V3GlobaldataAssetHostTimelineRequest{
 		HostID:    "125.13.31.107",
 		StartTime: startTime,
@@ -210,6 +226,10 @@ func (s *SDKTestSuite) TestGlobalData_TrackedScans() {
 			}),
 		},
 	})
+	var sdkErr *sdkerrors.SDKError
+	if errors.As(err, &sdkErr) && sdkErr.StatusCode == 429 {
+		s.T().Skip("Rate limited (429)")
+	}
 	require.NoError(s.T(), err)
 	require.NotNil(s.T(), createRes)
 
@@ -453,8 +473,9 @@ func (s *SDKTestSuite) TestThreatHunting_TrackedScans() {
 		ScansDiscoveryInputBody: components.ScansDiscoveryInputBody{
 			Target: components.CreateScansDiscoveryInputBodyTargetTarget1(components.Target1{
 				HostPort: components.HostPort{
-					IP:   "1.1.1.1",
-					Port: 443,
+					IP: "1.1.1.1",
+					// A random port avoids the per-target live scan limit.
+					Port: rand.IntN(65535) + 1,
 				},
 			}),
 		},
