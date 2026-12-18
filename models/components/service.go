@@ -213,7 +213,7 @@ type Service struct {
 	Smux                     *Smux                     `json:"smux,omitempty"`
 	Snmp                     *Snmp                     `json:"snmp,omitempty"`
 	Socks                    *Socks                    `json:"socks,omitempty"`
-	Software                 []Attribute               `json:"software,omitempty"`
+	Software                 []SoftwareAttribute       `json:"software,omitempty"`
 	Spice                    *Spice                    `json:"spice,omitempty"`
 	SpotifyConnect           *SpotifyConnect           `json:"spotify_connect,omitempty"`
 	Ssdp                     *Ssdp                     `json:"ssdp,omitempty"`
@@ -1472,7 +1472,7 @@ func (s *Service) GetSocks() *Socks {
 	return s.Socks
 }
 
-func (s *Service) GetSoftware() []Attribute {
+func (s *Service) GetSoftware() []SoftwareAttribute {
 	if s == nil {
 		return nil
 	}

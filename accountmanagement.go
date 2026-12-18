@@ -64,6 +64,7 @@ func (s *AccountManagement) GetOrganizationDetails(ctx context.Context, request 
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-org-details",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -342,6 +343,7 @@ func (s *AccountManagement) GetOrganizationCredits(ctx context.Context, request 
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-org-credits",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -616,6 +618,7 @@ func (s *AccountManagement) GetOrganizationCreditUsage(ctx context.Context, requ
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-org-credits-usage",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -897,6 +900,7 @@ func (s *AccountManagement) InviteUserToOrganization(ctx context.Context, reques
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-invite-user-to-org",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "InviteMemberInputBody", "json", `request:"mediaType=application/json"`)
@@ -1166,6 +1170,7 @@ func (s *AccountManagement) ListOrganizationMembers(ctx context.Context, request
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-list-org-members",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1445,6 +1450,7 @@ func (s *AccountManagement) RemoveOrganizationMember(ctx context.Context, reques
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-remove-org-member",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1708,6 +1714,7 @@ func (s *AccountManagement) UpdateOrganizationMember(ctx context.Context, reques
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-update-org-member",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdateMemberRoleInputBody", "json", `request:"mediaType=application/json"`)
@@ -1979,6 +1986,7 @@ func (s *AccountManagement) GetMemberCreditUsage(ctx context.Context, request op
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-member-credits-usage",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2260,6 +2268,7 @@ func (s *AccountManagement) RemoveOrganizationMemberModule(ctx context.Context, 
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-remove-member-module",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2523,6 +2532,7 @@ func (s *AccountManagement) SetOrganizationMemberModuleRole(ctx context.Context,
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-set-member-module-role",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SetMemberModuleRoleInputBody", "json", `request:"mediaType=application/json"`)
@@ -2794,6 +2804,7 @@ func (s *AccountManagement) GetUserCredits(ctx context.Context, opts ...operatio
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-user-credits",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -3064,6 +3075,7 @@ func (s *AccountManagement) GetUserCreditsUsage(ctx context.Context, request ope
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-accountmanagement-user-credits-usage",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 

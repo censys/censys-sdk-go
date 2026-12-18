@@ -68,6 +68,7 @@ func (s *GlobalData) GetCertificates(ctx context.Context, request operations.V3G
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-certificate-list-post",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "AssetCertificateListInputBody", "json", `request:"mediaType=application/json"`)
@@ -357,6 +358,7 @@ func (s *GlobalData) GetCertificatesRaw(ctx context.Context, request operations.
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-certificate-list-raw-post",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "AssetCertificateListInputBody", "json", `request:"mediaType=application/json"`)
@@ -646,6 +648,7 @@ func (s *GlobalData) GetCertificate(ctx context.Context, request operations.V3Gl
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-certificate",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -930,6 +933,7 @@ func (s *GlobalData) GetCertificateRaw(ctx context.Context, request operations.V
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-certificate-raw",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1213,6 +1217,7 @@ func (s *GlobalData) GetHostEnrichment(ctx context.Context, request operations.V
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-host-enrichment",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1522,6 +1527,7 @@ func (s *GlobalData) GetHosts(ctx context.Context, request operations.V3Globalda
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-host-list-post",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "AssetHostListInputBody", "json", `request:"mediaType=application/json"`)
@@ -1811,6 +1817,7 @@ func (s *GlobalData) GetHost(ctx context.Context, request operations.V3Globaldat
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-host",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2095,6 +2102,7 @@ func (s *GlobalData) ListServicesOnHost(ctx context.Context, request operations.
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-service-on-host",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2379,6 +2387,7 @@ func (s *GlobalData) GetHostTimeline(ctx context.Context, request operations.V3G
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-host-timeline",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2661,6 +2670,7 @@ func (s *GlobalData) GetWebProperties(ctx context.Context, request operations.V3
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-webproperty-list-post",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "AssetWebpropertyListInputBody", "json", `request:"mediaType=application/json"`)
@@ -2950,6 +2960,7 @@ func (s *GlobalData) GetWebProperty(ctx context.Context, request operations.V3Gl
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-webproperty",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -3234,6 +3245,7 @@ func (s *GlobalData) GetWebPropertyTimeline(ctx context.Context, request operati
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-asset-webproperty-timeline",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -3518,6 +3530,7 @@ func (s *GlobalData) ListDNSIPResolutionBounds(ctx context.Context, request oper
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-dns-ip-resolution-bound",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -3802,6 +3815,7 @@ func (s *GlobalData) ListDNSIPResolutionRanges(ctx context.Context, request oper
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-dns-ip-resolution-ranges",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -4086,6 +4100,7 @@ func (s *GlobalData) ListDNSNameResolutionBounds(ctx context.Context, request op
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-dns-name-resolution-bound",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -4370,6 +4385,7 @@ func (s *GlobalData) ListDNSNameResolutionRanges(ctx context.Context, request op
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-dns-name-resolution-ranges",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -4654,6 +4670,7 @@ func (s *GlobalData) CreateTrackedScan(ctx context.Context, request operations.V
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-scans-rescan",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "ScansRescanInputBody", "json", `request:"mediaType=application/json"`)
@@ -4945,6 +4962,7 @@ func (s *GlobalData) GetTrackedScan(ctx context.Context, request operations.V3Gl
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-scans-get",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -5227,6 +5245,7 @@ func (s *GlobalData) Aggregate(ctx context.Context, request operations.V3Globald
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-search-aggregate",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SearchAggregateInputBody", "json", `request:"mediaType=application/json"`)
@@ -5516,6 +5535,7 @@ func (s *GlobalData) ConvertLegacySearchQueries(ctx context.Context, request ope
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-search-convert",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SearchConvertQueryInputBody", "json", `request:"mediaType=application/json"`)
@@ -5803,6 +5823,7 @@ func (s *GlobalData) Search(ctx context.Context, request operations.V3Globaldata
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-globaldata-search-query",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SearchQueryInputBody", "json", `request:"mediaType=application/json"`)

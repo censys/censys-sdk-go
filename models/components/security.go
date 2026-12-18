@@ -3,12 +3,20 @@
 package components
 
 type Security struct {
-	PersonalAccessToken string `security:"scheme,type=http,subtype=bearer,name=Authorization"`
+	PersonalAccessToken *string               `security:"scheme,type=http,subtype=bearer,name=Authorization"`
+	ServiceAccount      *SchemeServiceAccount `security:"scheme,type=oauth2,subtype=client_credentials"`
 }
 
-func (s *Security) GetPersonalAccessToken() string {
+func (s *Security) GetPersonalAccessToken() *string {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.PersonalAccessToken
+}
+
+func (s *Security) GetServiceAccount() *SchemeServiceAccount {
+	if s == nil {
+		return nil
+	}
+	return s.ServiceAccount
 }

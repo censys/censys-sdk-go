@@ -68,6 +68,7 @@ func (s *AdversaryInvestigation) CreateCenseyeJob(ctx context.Context, request o
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-censeye-jobs-create",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateCenseyeJobInputBody", "json", `request:"mediaType=application/json"`)
@@ -357,6 +358,7 @@ func (s *AdversaryInvestigation) GetCenseyeJob(ctx context.Context, request oper
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-censeye-jobs-get",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -639,6 +641,7 @@ func (s *AdversaryInvestigation) GetCenseyeJobResults(ctx context.Context, reque
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-censeye-job-results",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -921,6 +924,7 @@ func (s *AdversaryInvestigation) GetHostObservationsWithCertificate(ctx context.
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-get-host-observations-with-certificate",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1203,6 +1207,7 @@ func (s *AdversaryInvestigation) CreateInvestigationFileUpload(ctx context.Conte
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-investigations-files-create",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateInvestigationFileInputBody", "json", `request:"mediaType=application/json"`)
@@ -1496,6 +1501,7 @@ func (s *AdversaryInvestigation) ListInvestigationJobs(ctx context.Context, requ
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-investigations-jobs-list",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1778,6 +1784,7 @@ func (s *AdversaryInvestigation) CreateInvestigationJob(ctx context.Context, req
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-investigations-jobs-create",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateInvestigationJobInputBody", "json", `request:"mediaType=application/json"`)
@@ -2071,6 +2078,7 @@ func (s *AdversaryInvestigation) GetInvestigationJob(ctx context.Context, reques
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-investigations-jobs-get",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2355,6 +2363,7 @@ func (s *AdversaryInvestigation) GetInvestigationJobResults(ctx context.Context,
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-investigations-jobs-results",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2646,6 +2655,7 @@ func (s *AdversaryInvestigation) GetInvestigationUsage(ctx context.Context, requ
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-investigations-usage-get",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2928,6 +2938,7 @@ func (s *AdversaryInvestigation) CreateTrackedScan(ctx context.Context, request 
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-scans-discovery",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "ScansDiscoveryInputBody", "json", `request:"mediaType=application/json"`)
@@ -3217,6 +3228,7 @@ func (s *AdversaryInvestigation) ListThreats(ctx context.Context, request operat
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-threats-list",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -3499,6 +3511,7 @@ func (s *AdversaryInvestigation) ValueCounts(ctx context.Context, request operat
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-threathunting-value-counts",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SearchValueCountsInputBody", "json", `request:"mediaType=application/json"`)
