@@ -68,6 +68,7 @@ func (s *TagsAndComments) ListComments(ctx context.Context, request operations.V
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-comments-list-comments",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -348,6 +349,7 @@ func (s *TagsAndComments) CreateComment(ctx context.Context, request operations.
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-comments-create-comment",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateCommentInputBody", "json", `request:"mediaType=application/json"`)
@@ -636,6 +638,7 @@ func (s *TagsAndComments) DeleteComment(ctx context.Context, request operations.
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-comments-delete-comment",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -904,6 +907,7 @@ func (s *TagsAndComments) UpdateComment(ctx context.Context, request operations.
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-comments-update-comment",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdateCommentInputBody", "json", `request:"mediaType=application/json"`)
@@ -1193,6 +1197,7 @@ func (s *TagsAndComments) ListTags(ctx context.Context, request operations.V3Tag
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-list-tags",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1473,6 +1478,7 @@ func (s *TagsAndComments) CreateTag(ctx context.Context, request operations.V3Ta
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-create-tag",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateTagInputBody", "json", `request:"mediaType=application/json"`)
@@ -1763,6 +1769,7 @@ func (s *TagsAndComments) DeleteTag(ctx context.Context, request operations.V3Ta
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-delete-tag",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2031,6 +2038,7 @@ func (s *TagsAndComments) GetTag(ctx context.Context, request operations.V3TagsG
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-get-tag",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2313,6 +2321,7 @@ func (s *TagsAndComments) UpdateTag(ctx context.Context, request operations.V3Ta
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-update-tag",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdateTagInputBody", "json", `request:"mediaType=application/json"`)
@@ -2604,6 +2613,7 @@ func (s *TagsAndComments) ListTagAssignments(ctx context.Context, request operat
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-list-assignments",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -2886,6 +2896,7 @@ func (s *TagsAndComments) CreateTagAssignment(ctx context.Context, request opera
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-create-assignment",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "CreateTagAssignmentInputBody", "json", `request:"mediaType=application/json"`)
@@ -3177,6 +3188,7 @@ func (s *TagsAndComments) BulkCreateTagAssignments(ctx context.Context, request 
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-bulk-create-assignments",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "BulkCreateTagAssignmentsInputBody", "json", `request:"mediaType=application/json"`)
@@ -3468,6 +3480,7 @@ func (s *TagsAndComments) BulkDeleteTagAssignments(ctx context.Context, request 
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-bulk-delete-assignments",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "BulkDeleteTagAssignmentsInputBody", "json", `request:"mediaType=application/json"`)
@@ -3760,6 +3773,7 @@ func (s *TagsAndComments) DeleteTagAssignment(ctx context.Context, request opera
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-delete-assignment",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -4028,6 +4042,7 @@ func (s *TagsAndComments) ListTagOperations(ctx context.Context, request operati
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-list-operations",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -4310,6 +4325,7 @@ func (s *TagsAndComments) GetTagOperation(ctx context.Context, request operation
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-get-operation",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -4594,6 +4610,7 @@ func (s *TagsAndComments) CancelTagOperation(ctx context.Context, request operat
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-tags-cancel-operation",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 

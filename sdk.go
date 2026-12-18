@@ -2,7 +2,7 @@
 
 package censyssdkgo
 
-// Generated from OpenAPI doc version 1.0.170 and generator version 2.970.2
+// Generated from OpenAPI doc version 1.0.171 and generator version 2.973.6
 
 import (
 	"context"
@@ -107,10 +107,9 @@ func WithClient(client HTTPClient) SDKOption {
 }
 
 // WithSecurity configures the SDK to use the provided security details
-func WithSecurity(personalAccessToken string) SDKOption {
+func WithSecurity(security components.Security) SDKOption {
 	return func(sdk *SDK) {
-		security := components.Security{PersonalAccessToken: personalAccessToken}
-		sdk.sdkConfiguration.Security = utils.AsSecuritySource(&security)
+		sdk.sdkConfiguration.Security = utils.AsSecuritySource(security)
 	}
 }
 
@@ -146,12 +145,12 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.27.9",
+		SDKVersion: "0.28.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.27.9 2.970.2 1.0.170 github.com/censys/censys-sdk-go",
-			SDKVersion:        "0.27.9",
-			GenVersion:        "2.970.2",
-			OpenAPIDocVersion: "1.0.170",
+			UserAgent:         "speakeasy-sdk/go 0.28.0 2.973.6 1.0.171 github.com/censys/censys-sdk-go",
+			SDKVersion:        "0.28.0",
+			GenVersion:        "2.973.6",
+			OpenAPIDocVersion: "1.0.171",
 			Globals:           globals.Globals{},
 			ServerList:        ServerList,
 		},

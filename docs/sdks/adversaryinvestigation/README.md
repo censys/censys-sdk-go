@@ -32,8 +32,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -43,7 +43,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.CreateCenseyeJob(ctx, operations.V3ThreathuntingCenseyeJobsCreateRequest{
@@ -97,6 +99,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -107,7 +110,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.GetCenseyeJob(ctx, operations.V3ThreathuntingCenseyeJobsGetRequest{
@@ -155,6 +160,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -165,7 +171,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.GetCenseyeJobResults(ctx, operations.V3ThreathuntingCenseyeJobResultsRequest{
@@ -213,6 +221,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -223,7 +232,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.GetHostObservationsWithCertificate(ctx, operations.V3ThreathuntingGetHostObservationsWithCertificateRequest{
@@ -276,8 +287,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -287,7 +298,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.CreateInvestigationFileUpload(ctx, operations.V3ThreathuntingInvestigationsFilesCreateRequest{
@@ -339,6 +352,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -349,7 +363,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.ListInvestigationJobs(ctx, operations.V3ThreathuntingInvestigationsJobsListRequest{})
@@ -395,9 +411,9 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
-	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -407,7 +423,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.CreateInvestigationJob(ctx, operations.V3ThreathuntingInvestigationsJobsCreateRequest{
@@ -465,6 +483,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -475,7 +494,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.GetInvestigationJob(ctx, operations.V3ThreathuntingInvestigationsJobsGetRequest{
@@ -523,6 +544,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -533,7 +555,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.GetInvestigationJobResults(ctx, operations.V3ThreathuntingInvestigationsJobsResultsRequest{
@@ -581,6 +605,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -591,7 +616,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.GetInvestigationUsage(ctx, operations.V3ThreathuntingInvestigationsUsageGetRequest{})
@@ -637,8 +664,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -648,7 +675,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.CreateTrackedScan(ctx, operations.V3ThreathuntingScansDiscoveryRequest{
@@ -705,6 +734,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -715,7 +745,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.ListThreats(ctx, operations.V3ThreathuntingThreatsListRequest{
@@ -763,8 +795,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -774,7 +806,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AdversaryInvestigation.ValueCounts(ctx, operations.V3ThreathuntingValueCountsRequest{

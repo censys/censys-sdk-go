@@ -68,6 +68,7 @@ func (s *Collections) List(ctx context.Context, request operations.V3Collections
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-crud-list",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -348,6 +349,7 @@ func (s *Collections) Create(ctx context.Context, request operations.V3Collectio
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-crud-create",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "CrudCreateInputBody", "json", `request:"mediaType=application/json"`)
@@ -642,6 +644,7 @@ func (s *Collections) Delete(ctx context.Context, request operations.V3Collectio
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-crud-delete",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -910,6 +913,7 @@ func (s *Collections) Get(ctx context.Context, request operations.V3CollectionsC
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-crud-get",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1192,6 +1196,7 @@ func (s *Collections) Update(ctx context.Context, request operations.V3Collectio
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-crud-update",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "CrudUpdateInputBody", "json", `request:"mediaType=application/json"`)
@@ -1483,6 +1488,7 @@ func (s *Collections) ListEvents(ctx context.Context, request operations.V3Colle
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-list-events",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 
@@ -1767,6 +1773,7 @@ func (s *Collections) Aggregate(ctx context.Context, request operations.V3Collec
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-search-aggregate",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SearchAggregateInputBody", "json", `request:"mediaType=application/json"`)
@@ -2058,6 +2065,7 @@ func (s *Collections) Search(ctx context.Context, request operations.V3Collectio
 		BaseURL:          baseURL,
 		Context:          ctx,
 		OperationID:      "v3-collections-search-query",
+		OAuth2Scopes:     []string{"censys.api"},
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "SearchQueryInputBody", "json", `request:"mediaType=application/json"`)

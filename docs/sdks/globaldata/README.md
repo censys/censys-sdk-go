@@ -40,8 +40,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -51,7 +51,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetCertificates(ctx, operations.V3GlobaldataAssetCertificateListPostRequest{
@@ -103,8 +105,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -114,7 +116,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetCertificatesRaw(ctx, operations.V3GlobaldataAssetCertificateListRawPostRequest{
@@ -166,6 +170,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -176,7 +181,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetCertificate(ctx, operations.V3GlobaldataAssetCertificateRequest{
@@ -226,6 +233,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -236,7 +244,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetCertificateRaw(ctx, operations.V3GlobaldataAssetCertificateRawRequest{
@@ -284,6 +294,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -294,7 +305,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetHostEnrichment(ctx, operations.V3GlobaldataAssetHostEnrichmentRequest{
@@ -345,9 +358,9 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
-	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -357,7 +370,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetHosts(ctx, operations.V3GlobaldataAssetHostListPostRequest{
@@ -410,6 +425,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -421,7 +437,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetHost(ctx, operations.V3GlobaldataAssetHostRequest{
@@ -472,6 +490,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -482,7 +501,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.ListServicesOnHost(ctx, operations.V3GlobaldataServiceOnHostRequest{
@@ -536,6 +557,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -547,7 +569,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetHostTimeline(ctx, operations.V3GlobaldataAssetHostTimelineRequest{
@@ -597,9 +621,9 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
-	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -609,7 +633,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetWebProperties(ctx, operations.V3GlobaldataAssetWebpropertyListPostRequest{
@@ -662,6 +688,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -673,7 +700,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetWebProperty(ctx, operations.V3GlobaldataAssetWebpropertyRequest{
@@ -724,6 +753,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -735,7 +765,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetWebPropertyTimeline(ctx, operations.V3GlobaldataAssetWebpropertyTimelineRequest{
@@ -785,6 +817,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -795,7 +828,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.ListDNSIPResolutionBounds(ctx, operations.V3GlobaldataDNSIPResolutionBoundRequest{
@@ -849,6 +884,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -859,7 +895,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.ListDNSIPResolutionRanges(ctx, operations.V3GlobaldataDNSIPResolutionRangesRequest{
@@ -914,6 +952,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -924,7 +963,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.ListDNSNameResolutionBounds(ctx, operations.V3GlobaldataDNSNameResolutionBoundRequest{
@@ -978,6 +1019,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -988,7 +1030,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.ListDNSNameResolutionRanges(ctx, operations.V3GlobaldataDNSNameResolutionRangesRequest{
@@ -1042,8 +1086,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -1053,7 +1097,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.CreateTrackedScan(ctx, operations.V3GlobaldataScansRescanRequest{
@@ -1110,6 +1156,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -1120,7 +1167,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.GetTrackedScan(ctx, operations.V3GlobaldataScansGetRequest{
@@ -1168,8 +1217,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -1179,7 +1228,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.Aggregate(ctx, operations.V3GlobaldataSearchAggregateRequest{
@@ -1231,8 +1282,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -1242,7 +1293,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.ConvertLegacySearchQueries(ctx, operations.V3GlobaldataSearchConvertRequest{
@@ -1296,8 +1349,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -1307,7 +1360,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.GlobalData.Search(ctx, operations.V3GlobaldataSearchQueryRequest{

@@ -15,7 +15,9 @@ func main() {
 
 	s := censyssdkgo.New(
 		censyssdkgo.WithOrganizationID("<id>"),
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.GlobalData.Search(ctx, operations.V3GlobaldataSearchQueryRequest{

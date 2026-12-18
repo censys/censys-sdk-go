@@ -44,7 +44,7 @@ func (s *SDKTestSuite) SetupSuite() {
 	s.orgID = orgID
 
 	s.client = sdk.New(
-		sdk.WithSecurity(apiKey),
+		sdk.WithSecurity(components.Security{PersonalAccessToken: sdk.Pointer(apiKey)}),
 		sdk.WithOrganizationID(orgID),
 		// The test suites of all SDKs share one user, so requests can collide
 		// on its concurrency limit (429). Retry with backoff.

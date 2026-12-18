@@ -66,7 +66,9 @@ func main() {
 
 	s := censyssdkgo.New(
 		censyssdkgo.WithOrganizationID("<id>"),
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.GlobalData.Search(ctx, operations.V3GlobaldataSearchQueryRequest{
@@ -226,6 +228,7 @@ package main
 import (
 	"context"
 	censyssdkgo "github.com/censys/censys-sdk-go"
+	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -235,7 +238,9 @@ func main() {
 
 	s := censyssdkgo.New(
 		censyssdkgo.WithOrganizationID("11111111-2222-3333-4444-555555555555"),
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{
@@ -264,6 +269,7 @@ package main
 import (
 	"context"
 	censyssdkgo "github.com/censys/censys-sdk-go"
+	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"github.com/censys/censys-sdk-go/retry"
 	"log"
@@ -274,7 +280,9 @@ func main() {
 	ctx := context.Background()
 
 	s := censyssdkgo.New(
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{
@@ -307,6 +315,7 @@ package main
 import (
 	"context"
 	censyssdkgo "github.com/censys/censys-sdk-go"
+	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"github.com/censys/censys-sdk-go/retry"
 	"log"
@@ -327,7 +336,9 @@ func main() {
 				},
 				RetryConnectionErrors: false,
 			}),
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{
@@ -369,6 +380,7 @@ import (
 	"context"
 	"errors"
 	censyssdkgo "github.com/censys/censys-sdk-go"
+	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"github.com/censys/censys-sdk-go/models/sdkerrors"
 	"log"
@@ -378,7 +390,9 @@ func main() {
 	ctx := context.Background()
 
 	s := censyssdkgo.New(
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{
@@ -427,6 +441,7 @@ package main
 import (
 	"context"
 	censyssdkgo "github.com/censys/censys-sdk-go"
+	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -436,7 +451,9 @@ func main() {
 
 	s := censyssdkgo.New(
 		censyssdkgo.WithServerURL("https://api.platform.censys.io"),
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{
@@ -488,19 +505,21 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 
 ### Per-Client Security Schemes
 
-This SDK supports the following security scheme globally:
+This SDK supports the following security schemes globally:
 
-| Name                  | Type | Scheme      |
-| --------------------- | ---- | ----------- |
-| `PersonalAccessToken` | http | HTTP Bearer |
+| Name                  | Type   | Scheme       |
+| --------------------- | ------ | ------------ |
+| `PersonalAccessToken` | http   | HTTP Bearer  |
+| `ServiceAccount`      | oauth2 | OAuth2 token |
 
-You can configure it using the `WithSecurity` option when initializing the SDK client instance. For example:
+You can set the security parameters through the `WithSecurity` option when initializing the SDK client instance. The selected scheme will be used by default to authenticate with the API for all operations that support it. For example:
 ```go
 package main
 
 import (
 	"context"
 	censyssdkgo "github.com/censys/censys-sdk-go"
+	"github.com/censys/censys-sdk-go/models/components"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -509,7 +528,9 @@ func main() {
 	ctx := context.Background()
 
 	s := censyssdkgo.New(
-		censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+		censyssdkgo.WithSecurity(components.Security{
+			PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+		}),
 	)
 
 	res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{

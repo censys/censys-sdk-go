@@ -36,6 +36,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -46,7 +47,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.ListComments(ctx, operations.V3CommentsListCommentsRequest{})
@@ -92,8 +95,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -103,7 +106,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.CreateComment(ctx, operations.V3CommentsCreateCommentRequest{
@@ -154,6 +159,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -164,7 +170,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.DeleteComment(ctx, operations.V3CommentsDeleteCommentRequest{
@@ -212,8 +220,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -223,7 +231,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.UpdateComment(ctx, operations.V3CommentsUpdateCommentRequest{
@@ -274,6 +284,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -284,7 +295,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.ListTags(ctx, operations.V3TagsListTagsRequest{})
@@ -330,8 +343,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -341,7 +354,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.CreateTag(ctx, operations.V3TagsCreateTagRequest{
@@ -392,6 +407,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -402,7 +418,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.DeleteTag(ctx, operations.V3TagsDeleteTagRequest{
@@ -450,6 +468,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -460,7 +479,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.GetTag(ctx, operations.V3TagsGetTagRequest{
@@ -508,8 +529,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -519,7 +540,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.UpdateTag(ctx, operations.V3TagsUpdateTagRequest{
@@ -568,6 +591,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -578,7 +602,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.ListTagAssignments(ctx, operations.V3TagsListAssignmentsRequest{
@@ -627,8 +653,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -638,7 +664,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.CreateTagAssignment(ctx, operations.V3TagsCreateAssignmentRequest{
@@ -689,8 +717,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -700,7 +728,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.BulkCreateTagAssignments(ctx, operations.V3TagsBulkCreateAssignmentsRequest{
@@ -751,8 +781,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -762,7 +792,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.BulkDeleteTagAssignments(ctx, operations.V3TagsBulkDeleteAssignmentsRequest{
@@ -811,6 +843,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -821,7 +854,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.DeleteTagAssignment(ctx, operations.V3TagsDeleteAssignmentRequest{
@@ -870,6 +905,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -880,7 +916,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.ListTagOperations(ctx, operations.V3TagsListOperationsRequest{
@@ -928,6 +966,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -938,7 +977,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.GetTagOperation(ctx, operations.V3TagsGetOperationRequest{
@@ -987,6 +1028,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -997,7 +1039,9 @@ func main() {
 
     s := censyssdkgo.New(
         censyssdkgo.WithOrganizationID("<id>"),
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.TagsAndComments.CancelTagOperation(ctx, operations.V3TagsCancelOperationRequest{

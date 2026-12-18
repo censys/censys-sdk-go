@@ -31,6 +31,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -40,7 +41,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.GetOrganizationDetails(ctx, operations.V3AccountmanagementOrgDetailsRequest{
@@ -88,6 +91,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -97,7 +101,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.GetOrganizationCredits(ctx, operations.V3AccountmanagementOrgCreditsRequest{
@@ -145,6 +151,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -155,7 +162,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.GetOrganizationCreditUsage(ctx, operations.V3AccountmanagementOrgCreditsUsageRequest{
@@ -206,8 +215,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -216,7 +225,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.InviteUserToOrganization(ctx, operations.V3AccountmanagementInviteUserToOrgRequest{
@@ -267,6 +278,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -276,7 +288,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.ListOrganizationMembers(ctx, operations.V3AccountmanagementListOrgMembersRequest{
@@ -324,6 +338,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -333,7 +348,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.RemoveOrganizationMember(ctx, operations.V3AccountmanagementRemoveOrgMemberRequest{
@@ -382,8 +399,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -392,7 +409,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.UpdateOrganizationMember(ctx, operations.V3AccountmanagementUpdateOrgMemberRequest{
@@ -444,6 +463,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -454,7 +474,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.GetMemberCreditUsage(ctx, operations.V3AccountmanagementMemberCreditsUsageRequest{
@@ -506,6 +528,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
@@ -515,7 +538,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.RemoveOrganizationMemberModule(ctx, operations.V3AccountmanagementRemoveMemberModuleRequest{
@@ -565,8 +590,8 @@ package main
 
 import(
 	"context"
-	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/components"
+	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/models/operations"
 	"log"
 )
@@ -575,7 +600,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.SetOrganizationMemberModuleRole(ctx, operations.V3AccountmanagementSetMemberModuleRoleRequest{
@@ -628,6 +655,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"log"
 )
@@ -636,7 +664,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.GetUserCredits(ctx)
@@ -681,6 +711,7 @@ package main
 
 import(
 	"context"
+	"github.com/censys/censys-sdk-go/models/components"
 	censyssdkgo "github.com/censys/censys-sdk-go"
 	"github.com/censys/censys-sdk-go/types"
 	"github.com/censys/censys-sdk-go/models/operations"
@@ -691,7 +722,9 @@ func main() {
     ctx := context.Background()
 
     s := censyssdkgo.New(
-        censyssdkgo.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+        censyssdkgo.WithSecurity(components.Security{
+            PersonalAccessToken: censyssdkgo.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+        }),
     )
 
     res, err := s.AccountManagement.GetUserCreditsUsage(ctx, operations.V3AccountmanagementUserCreditsUsageRequest{

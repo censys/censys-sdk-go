@@ -15,7 +15,7 @@ type Webproperty struct {
 	OperatingSystems []Attribute         `json:"operating_systems,omitempty"`
 	Port             *int                `json:"port,omitempty"`
 	ScanTime         *string             `json:"scan_time,omitempty"`
-	Software         []Attribute         `json:"software,omitempty"`
+	Software         []SoftwareAttribute `json:"software,omitempty"`
 	Threats          []Threat            `json:"threats,omitempty"`
 	TLS              *TLS                `json:"tls,omitempty"`
 	Vulns            []Vuln              `json:"vulns,omitempty"`
@@ -105,7 +105,7 @@ func (w *Webproperty) GetScanTime() *string {
 	return w.ScanTime
 }
 
-func (w *Webproperty) GetSoftware() []Attribute {
+func (w *Webproperty) GetSoftware() []SoftwareAttribute {
 	if w == nil {
 		return nil
 	}
