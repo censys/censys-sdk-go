@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: dd356d71-a925-4f66-b592-b02d88cf4bdc
 management:
-  docChecksum: 6e89a5777590e50434a164fd4f9349a6
-  docVersion: 1.0.171
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.28.0
-  configChecksum: 7b48951be1cb0ac6ce94d04f100149ce
+  docChecksum: 9976838a7e137f756bd4cf4549b9b486
+  docVersion: 1.0.172
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.28.1
+  configChecksum: 20319baa0d28fca62aa036efb5bf3a5a
   repoURL: https://github.com/censys/censys-sdk-go.git
   installationURL: https://github.com/censys/censys-sdk-go
 persistentEdits:
-  generation_id: bd1e38bd-d20f-43d0-92e5-f45d129cc534
-  pristine_commit_hash: fe585a4c460a2864fba971c81cab65649a7c4602
-  pristine_tree_hash: 347cc572aa7d9666a11e774e009f5b56dce4ffd5
+  generation_id: 048e0d83-22cc-4fbc-9268-bfa476d57078
+  pristine_commit_hash: 6f63229126f9a23607aa8fb3990ea6c58e071ff2
+  pristine_tree_hash: c423673f5b9b0676210a4813bfb14a6a36ab4f0a
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8059,8 +8059,8 @@ trackedFiles:
     pristine_git_object: 767002c7898128324d8741ce9c534bd466492169
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:df09fed44e13d3a73f622228cb08557069414801
-    pristine_git_object: 3edb6c64b4278a54e9c8c4e66ba5a5165ac59102
+    last_write_checksum: sha1:328697c5fdce398ed327665bd74a54b8dcbc4cc8
+    pristine_git_object: 4bf38d11081b55ca10633403b0383825225da9ce
   tagsandcomments.go:
     id: 704f0d5567ec
     last_write_checksum: sha1:32e2bd69bd6697ed4242f2f3d02f8463d29ce9ff
