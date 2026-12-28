@@ -2,7 +2,7 @@
 
 package censyssdkgo
 
-// Generated from OpenAPI doc version 1.0.171 and generator version 2.973.6
+// Generated from OpenAPI doc version 1.0.172 and generator version 2.973.9
 
 import (
 	"context"
@@ -145,12 +145,12 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.28.0",
+		SDKVersion: "0.28.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.28.0 2.973.6 1.0.171 github.com/censys/censys-sdk-go",
-			SDKVersion:        "0.28.0",
-			GenVersion:        "2.973.6",
-			OpenAPIDocVersion: "1.0.171",
+			UserAgent:         "speakeasy-sdk/go 0.28.1 2.973.9 1.0.172 github.com/censys/censys-sdk-go",
+			SDKVersion:        "0.28.1",
+			GenVersion:        "2.973.9",
+			OpenAPIDocVersion: "1.0.172",
 			Globals:           globals.Globals{},
 			ServerList:        ServerList,
 		},
